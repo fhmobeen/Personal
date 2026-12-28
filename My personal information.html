@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NASIR UDDIN | Contact Information</title>
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.8.1/build/css/intlTelInput.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f3f6;
+    color: #222;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    gap: 8px;
+    text-align: center;
+}
+
+.header img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.header-text {
+    flex: 1;
+    line-height: 1.2;
+}
+
+.header-text h2 {
+    font-size: 19px;
+    margin: 0;
+    font-weight: bold;
+}
+
+.header-text p {
+    font-size: 13px;
+    margin: 3px 0 0;
+}
+
+/* COVER PHOTO */
+
+.cover-area {
+    width: 100%;
+    position: relative;
+    text-align: center;
+    background: #eee;
+}
+
+.cover-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* PROFILE PHOTO */
+
+.profile-area {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: -75px auto 0;
+    z-index: 2;
+}
+
+.profile-picture {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+    display: block;
+    box-shadow: 0 3px 12px rgba(0,0,0,.2);
+}
+
+/* BATCH LOGO */
+
+.batch-logo {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    right: -2px;
+    bottom: 2px;
+    border-radius: 50%;
+    object-fit: contain;
+    background: white;
+    padding: 2px;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+
+/* NAME */
+
+.name-section {
+    text-align: center;
+    padding: 12px 10px;
+}
+
+.name-section h1 {
+    margin: 0;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.name-section p {
+    margin: 5px 0;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* SECTIONS */
+
+.section {
+    margin: 15px;
+    padding: 18px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
+}
+
+.section h2 {
+    text-align: center;
+    margin: 0 0 18px;
+    font-size: 21px;
+}
+
+/* SOCIAL */
+
+.social-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.social-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.social-left img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.social-info strong {
+    display: block;
+    font-size: 15px;
+}
+
+.social-info small {
+    display: block;
+    margin-top: 4px;
+    color: #666;
+    font-size: 13px;
+}
+
+.social-button {
+    text-decoration: none;
+    color: white;
+    background: #1877f2;
+    padding: 9px 15px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.telegram-button {
+    background: #229ed9;
+}
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #1877f2;
+}
+
+.iti {
+    width: 100%;
+}
+
+.iti input {
+    width: 100%;
+}
+
+/* MESSAGE PREVIEW */
+
+.preview {
+    background: #f4f7fb;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #dce4ef;
+    white-space: pre-line;
+    line-height: 1.7;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* WHATSAPP BUTTON */
+
+.whatsapp-button {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: #25D366;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 18px;
+    font-size: 12px;
+    color: #777;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <img
+        src="https://raw.githubusercontent.com/fhmobeen/QR_Code_Link/f3ee84b6d3d1adb7ef29c19510aa0b529582c286/Gallery/Student%20League%20Profile/%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BF%E0%A6%AC-%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%A8-circle.png"
+        alt="Header Left">
+
+        <div class="header-text">
+            <h2>বাংলাদেশ আওয়ামী লীগ</h2>
+            <p>জয় বাংলা, জয় বঙ্গবন্ধু</p>
+        </div>
+
+        <img
+        src="https://raw.githubusercontent.com/fhmobeen/QR_Code_Link/f3ee84b6d3d1adb7ef29c19510aa0b529582c286/Gallery/Student%20League%20Profile/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6%20%E0%A6%86%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AE%E0%A7%80%20%E0%A6%B2%E0%A7%80%E0%A6%97%E0%A7%87%E0%A6%B0%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%9C.png"
+        alt="Header Right">
+
+    </div>
+
+    <!-- COVER PHOTO -->
+
+    <div class="cover-area">
+
+        <img
+        class="cover-photo"
+        src="https://raw.githubusercontent.com/fhmobeen/QR_Code_Link/f3ee84b6d3d1adb7ef29c19510aa0b529582c286/Gallery/Student%20League%20Profile/%E0%A6%9C%E0%A6%AF%E0%A6%BC%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20Bg.png"
+        alt="Cover Photo">
+
+    </div>
+
+    <!-- PROFILE PHOTO AND BATCH -->
+
+    <div class="profile-area">
+
+        <img
+        class="profile-picture"
+        src="https://raw.githubusercontent.com/fhmobeen/QR_Code_Link/f3ee84b6d3d1adb7ef29c19510aa0b529582c286/Gallery/Student%20League%20Profile/ProfilePicture.png"
+        alt="Nasir Uddin Profile Picture">
+
+        <img
+        class="batch-logo"
+        src="https://raw.githubusercontent.com/fhmobeen/QR_Code_Link/f3ee84b6d3d1adb7ef29c19510aa0b529582c286/Gallery/Student%20League%20Profile/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6%20%E0%A6%9B%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%B2%E0%A7%80%E0%A6%97%20%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.png"
+        alt="Batch Logo">
+
+    </div>
+
+    <!-- NAME -->
+
+    <div class="name-section">
+
+        <h1>NASIR UDDIN</h1>
+        <p>বাংলাদেশ ছাত্রলীগ</p>
+
+    </div>
+
+    <!-- CONTACT INFORMATION -->
+
+    <div class="section">
+
+        <h2>Contact Information</h2>
+
+        <!-- FACEBOOK -->
+
+        <div class="social-item">
+
+            <div class="social-left">
+
+                <img
+                src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/facebook.svg"
+                alt="Facebook">
+
+                <div class="social-info">
+                    <strong>Nasir Uddin</strong>
+                    <small>@ceonasir</small>
+                </div>
+
+            </div>
+
+            <a
+            class="social-button"
+            href="https://facebook.com/fhmobeen"
+            target="_blank"
+            rel="noopener noreferrer">
+                Follow
+            </a>
+
+        </div>
+
+        <!-- TELEGRAM -->
+
+        <div class="social-item">
+
+            <div class="social-left">
+
+                <img
+                src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/telegram.svg"
+                alt="Telegram">
+
+                <div class="social-info">
+                    <strong>Nasir Uddin</strong>
+                    <small>@ceonasir</small>
+                </div>
+
+            </div>
+
+            <a
+            class="social-button telegram-button"
+            href="https://t.me/ceonasir"
+            target="_blank"
+            rel="noopener noreferrer">
+                Join
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- MY INFORMATION -->
+
+    <div class="section">
+
+        <h2>This Is My Information</h2>
+
+        <div class="form-group">
+
+            <label for="visitorName">Your Name</label>
+
+            <input
+            type="text"
+            id="visitorName"
+            placeholder="Write your name">
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="phone">Phone Number</label>
+
+            <input
+            type="tel"
+            id="phone"
+            placeholder="017XX-XXXXXX">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Message Preview</label>
+
+            <div class="preview" id="preview"></div>
+
+        </div>
+
+        <a
+        href="#"
+        id="whatsappButton"
+        class="whatsapp-button"
+        target="_blank"
+        rel="noopener noreferrer">
+            Send via WhatsApp
+        </a>
+
+    </div>
+
+    <div class="footer">
+        © NASIR UDDIN | All Rights Reserved
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.8.1/build/js/intlTelInput.min.js"></script>
+
+<script>
+
+const nameInput = document.getElementById("visitorName");
+const phoneInput = document.getElementById("phone");
+const preview = document.getElementById("preview");
+const whatsappButton = document.getElementById("whatsappButton");
+
+const iti = window.intlTelInput(phoneInput, {
+
+    initialCountry: "bd",
+    separateDialCode: true,
+    nationalMode: true,
+
+    preferredCountries: [
+        "bd",
+        "ae",
+        "sa",
+        "qa",
+        "us",
+        "gb"
+    ],
+
+    utilsScript:
+    "https://cdn.jsdelivr.net/npm/intl-tel-input@24.8.1/build/js/utils.js"
+
+});
+
+function updatePreview() {
+
+    const name =
+        nameInput.value.trim() || "[আপনার নাম]";
+
+    let phone =
+        phoneInput.value.trim()
+        ? iti.getNumber()
+        : "[আপনার আন্তর্জাতিক ফোন নম্বর]";
+
+    if (phoneInput.value.trim() && !phone) {
+        phone = phoneInput.value.trim();
+    }
+
+    const message =
+`নাসির ভাই,
+
+আসসালামু আলাইকুম! আমি আপনার সাথে আমার যোগাযোগের তথ্য শেয়ার করছি। অনুগ্রহ করে এটি সেভ করে রাখুন।
+
+নাম: ${name}
+ফোন নম্বর: ${phone}
+
+ধন্যবাদ।`;
+
+    preview.textContent = message;
+
+    const whatsappNumber = "971568980987";
+
+    whatsappButton.href =
+        "https://wa.me/" +
+        whatsappNumber +
+        "?text=" +
+        encodeURIComponent(message);
+
+}
+
+nameInput.addEventListener("input", updatePreview);
+phoneInput.addEventListener("input", updatePreview);
+phoneInput.addEventListener("countrychange", updatePreview);
+
+updatePreview();
+
+</script>
+
+</body>
+</html>
