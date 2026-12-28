@@ -155,10 +155,23 @@ body {
     gap: 10px;
 }
 
-.social-left img {
+.social-icon-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 38px;
     height: 38px;
+    flex: 0 0 38px;
+    border-radius: 50%;
+    background: #000;
+}
+
+.social-icon-circle img {
+    display: block;
+    width: 20px;
+    height: 20px;
     object-fit: contain;
+    filter: brightness(0) invert(1);
 }
 
 .social-info strong {
@@ -174,6 +187,9 @@ body {
 }
 
 .social-button {
+    display: inline-block;
+    width: 60px;
+    text-align: center;
     text-decoration: none;
     color: white;
     background: #1877f2;
@@ -299,9 +315,9 @@ body {
         <!-- FACEBOOK -->
         <div class="social-item">
             <div class="social-left">
-                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/facebook.svg" alt="Facebook">
+                <span class="social-icon-circle"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/facebook.svg" alt="Facebook"></span>
                 <div class="social-info">
-                    <strong>CEO Nasir</strong>
+                    <strong>NASIR UDDIN</strong>
                     <small>@ceonasir</small>
                 </div>
             </div>
@@ -313,9 +329,9 @@ body {
         <!-- TELEGRAM -->
         <div class="social-item">
             <div class="social-left">
-                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/telegram.svg" alt="Telegram">
+                <span class="social-icon-circle"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/telegram.svg" alt="Telegram"></span>
                 <div class="social-info">
-                    <strong>CEO Nasir</strong>
+                    <strong>NASIR UDDIN</strong>
                     <small>@ceonasir</small>
                 </div>
             </div>
@@ -327,9 +343,9 @@ body {
         <!-- INSTAGRAM -->
         <div class="social-item">
             <div class="social-left">
-                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/instagram.svg" alt="Instagram">
+                <span class="social-icon-circle"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/instagram.svg" alt="Instagram"></span>
                 <div class="social-info">
-                    <strong>CEO Nasir</strong>
+                    <strong>NASIR UDDIN</strong>
                     <small>@ceonasir</small>
                 </div>
             </div>
@@ -341,9 +357,9 @@ body {
         <!-- THREADS -->
         <div class="social-item">
             <div class="social-left">
-                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/threads.svg" alt="Threads">
+                <span class="social-icon-circle"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/threads.svg" alt="Threads"></span>
                 <div class="social-info">
-                    <strong>CEO Nasir</strong>
+                    <strong>NASIR UDDIN</strong>
                     <small>@ceonasir</small>
                 </div>
             </div>
@@ -355,9 +371,9 @@ body {
         <!-- X -->
         <div class="social-item">
             <div class="social-left">
-                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/x.svg" alt="X">
+                <span class="social-icon-circle"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/x.svg" alt="X"></span>
                 <div class="social-info">
-                    <strong>CEO Nasir</strong>
+                    <strong>NASIR UDDIN</strong>
                     <small>@ceonasir</small>
                 </div>
             </div>
