@@ -140,11 +140,6 @@ body {
     font-size: 21px;
 }
 
-.section p {
-    font-size: 13px;
-    margin: 3px 0 0;
-}
-   
 .social-item {
     display: flex;
     align-items: center;
@@ -164,19 +159,28 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 38px;
-    flex: 0 0 38px;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
     border-radius: 50%;
-    background: #000;
+    background: #fff;
+    border: 1.5px solid #e8e8e8;
+    box-shadow: 0 2px 7px rgba(0,0,0,.07);
 }
+.social-icon-circle.facebook { border-color: rgba(8,102,255,.28); }
+.social-icon-circle.telegram { border-color: rgba(38,165,228,.30); }
+.social-icon-circle.instagram { border-color: rgba(228,64,95,.30); }
+.social-icon-circle.threads { border-color: rgba(0,0,0,.25); }
+.social-icon-circle.x-brand { border-color: rgba(0,0,0,.25); }
+.social-icon-circle.youtube { border-color: rgba(255,0,51,.30); }
+.social-icon-circle.tiktok { border-color: rgba(0,0,0,.25); }
 
 .social-icon-circle img {
     display: block;
-    width: 20px;
-    height: 20px;
+    width: 23px;
+    height: 23px;
     object-fit: contain;
-    filter: brightness(0) invert(1);
+    filter: none;
 }
 
 .social-info strong {
@@ -206,6 +210,42 @@ body {
 
 .telegram-button {
     background: #229ed9;
+}
+.social-status { display:none; color:#16a34a; font-size:17px; font-weight:800; letter-spacing:1px; margin-left:5px; white-space:nowrap; }
+.social-status.visible { display:inline-block; }
+.social-action-wrap { display:flex; align-items:center; flex-shrink:0; }
+.instruction-note { text-align:center; color:#d62828; font-family:inherit; font-size:12px; font-weight:400; line-height:1.6; margin:-8px 0 14px; }
+.link-editor { margin-top:9px; display:flex; gap:6px; }
+.link-editor input { min-width:0; flex:1; padding:8px; border:1px solid #ccc; border-radius:6px; font-size:12px; }
+.link-editor button { border:0; border-radius:6px; padding:8px 10px; background:#1877f2; color:#fff; font-weight:bold; }
+
+.more-to-know-section h2 { margin-bottom: 14px; }
+.more-to-know-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+}
+.more-to-know-icon {
+    display: inline-flex;
+    text-decoration: none;
+    border-radius: 50%;
+}
+.more-to-know-heading {
+    text-align: center;
+    margin: 16px 0 12px;
+    font-size: 15px;
+    font-weight: 400;
+    color: #a0a0a0;
+}
+.more-to-know-icon .social-icon-circle {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+}
+.more-to-know-icon .social-icon-circle img {
+    width: 26px;
+    height: 26px;
 }
 
 .form-group {
@@ -316,76 +356,86 @@ body {
     <!-- CONTACT INFORMATION -->
     <div class="section">
         <h2>Contact Information</h2>
-        <p>অবশ্যই ফেসবুক এবং টেলিগ্রামে যুক্ত হবেন।</p>
+        <p class="instruction-note">Notes: অবশ্যই Facebook এবং Telegram এ যোগ্য হবেন</p>
 
         <!-- FACEBOOK -->
         <div class="social-item">
             <div class="social-left">
-                <span class="social-icon-circle"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/facebook.svg" alt="Facebook"></span>
+                <span class="social-icon-circle facebook"><img src="https://cdn.simpleicons.org/facebook/0866FF" alt="Facebook"></span>
                 <div class="social-info">
-                    <strong>FACEBOOK</strong>
+                    <strong>Facebook</strong>
                     <small>@ceonasir</small>
                 </div>
             </div>
-            <a class="social-button"
-            href="https://facebook.com/fhmobeen"
-            target="_blank" rel="noopener noreferrer">Follow</a>
+            <span class="social-action-wrap"><a class="social-button"
+            href="https://www.facebook.com/fhmobeen"
+            target="_blank" rel="noopener noreferrer">Follow</a><span class="social-status" aria-label="Clicked">✓</span></span>
         </div>
 
         <!-- TELEGRAM -->
         <div class="social-item">
             <div class="social-left">
-                <span class="social-icon-circle"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/telegram.svg" alt="Telegram"></span>
+                <span class="social-icon-circle telegram"><img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="Telegram"></span>
                 <div class="social-info">
-                    <strong>TELEGRAM</strong>
+                    <strong>Telegram</strong>
                     <small>@ceonasir</small>
                 </div>
             </div>
-            <a class="social-button telegram-button"
+            <span class="social-action-wrap"><a class="social-button telegram-button"
             href="https://t.me/ceonasir"
-            target="_blank" rel="noopener noreferrer">Join</a>
+            target="_blank" rel="noopener noreferrer">Join</a><span class="social-status" aria-label="Clicked">✓</span></span>
         </div>
 
         <!-- INSTAGRAM -->
         <div class="social-item">
             <div class="social-left">
-                <span class="social-icon-circle"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/instagram.svg" alt="Instagram"></span>
+                <span class="social-icon-circle instagram"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram"></span>
                 <div class="social-info">
-                    <strong>INSTAGRAM</strong>
+                    <strong>Instagram</strong>
                     <small>@ceonasir</small>
                 </div>
             </div>
-            <a class="social-button"
+            <span class="social-action-wrap"><a class="social-button"
             href="https://www.instagram.com/fhmobeen/"
-            target="_blank" rel="noopener noreferrer">Follow</a>
+            target="_blank" rel="noopener noreferrer">Follow</a><span class="social-status" aria-label="Clicked">✓</span></span>
         </div>
 
         <!-- THREADS -->
         <div class="social-item">
             <div class="social-left">
-                <span class="social-icon-circle"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/threads.svg" alt="Threads"></span>
+                <span class="social-icon-circle threads"><img src="https://cdn.simpleicons.org/threads/000000" alt="Threads"></span>
                 <div class="social-info">
-                    <strong>THREADS</strong>
+                    <strong>Threads</strong>
                     <small>@ceonasir</small>
                 </div>
             </div>
-            <a class="social-button"
+            <span class="social-action-wrap"><a class="social-button"
             href="https://www.threads.net/@fhmobeen"
-            target="_blank" rel="noopener noreferrer">Follow</a>
+            target="_blank" rel="noopener noreferrer">Follow</a><span class="social-status" aria-label="Clicked">✓</span></span>
         </div>
 
         <!-- X -->
         <div class="social-item">
             <div class="social-left">
-                <span class="social-icon-circle"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/x.svg" alt="X"></span>
+                <span class="social-icon-circle x-brand"><img src="https://cdn.simpleicons.org/x/000000" alt="X"></span>
                 <div class="social-info">
                     <strong>X</strong>
                     <small>@ceonasir</small>
                 </div>
             </div>
-            <a class="social-button"
+            <span class="social-action-wrap"><a class="social-button"
             href="https://x.com/fhmobeen"
-            target="_blank" rel="noopener noreferrer">Follow</a>
+            target="_blank" rel="noopener noreferrer">Follow</a><span class="social-status" aria-label="Clicked">✓</span></span>
+        </div>
+
+        <h3 class="more-to-know-heading">আরো জানতে</h3>
+        <div class="more-to-know-icons">
+            <a class="more-to-know-icon youtube" href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                <span class="social-icon-circle youtube"><img src="https://cdn.simpleicons.org/youtube/FF0033" alt=""></span>
+            </a>
+            <a class="more-to-know-icon tiktok" href="#" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                <span class="social-icon-circle tiktok"><img src="https://cdn.simpleicons.org/tiktok/000000" alt=""></span>
+            </a>
         </div>
     </div>
 
@@ -426,6 +476,18 @@ const nameInput = document.getElementById("visitorName");
 const phoneInput = document.getElementById("phone");
 const preview = document.getElementById("preview");
 const whatsappButton = document.getElementById("whatsappButton");
+
+document.querySelectorAll(".social-action-wrap").forEach((wrap) => {
+    const link = wrap.querySelector(".social-button");
+    const status = wrap.querySelector(".social-status");
+    if (link && status) link.addEventListener("click", () => status.classList.add("visible"));
+});
+
+// YouTube ও TikTok—দুই আইকনের লিংক এখানে এক জায়গা থেকে পরিবর্তন করুন।
+const MORE_TO_KNOW_URL = "https://www.xxxxxxxxxx.com/fhmobeen";
+document.querySelectorAll(".more-to-know-icon").forEach((iconLink) => {
+    iconLink.href = MORE_TO_KNOW_URL;
+});
 
 const iti = window.intlTelInput(phoneInput, {
     initialCountry: "bd",
