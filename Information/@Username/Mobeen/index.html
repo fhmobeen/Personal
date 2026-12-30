@@ -291,6 +291,7 @@ input,button{font-family:inherit}
 .ty-title{font-family:'Poppins',Arial,sans-serif;font-weight:800;background-image:linear-gradient(100deg,#8f0f24 20%,#e11d48 38%,#ff8a5c 50%,#e11d48 62%,#8f0f24 80%);filter:drop-shadow(0 4px 5px rgba(225,29,72,.22))}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@600&display=swap">
+<style>img[src=""]{display:none!important}.post:has(span:empty),.name-section h1:empty,.name-section p:empty{display:none}</style>
 </head>
 
 <body>
@@ -354,7 +355,7 @@ input,button{font-family:inherit}
         <div class="card">
             <h2 class="card-title">Contact Information</h2>
 
-            <div class="notice"><i class="beep" aria-hidden="true"></i><span>Notes: অবশ্যই Facebook এবং Telegram এ যোগ্য হবেন</span></div>
+            <div class="notice"><i class="beep" aria-hidden="true"></i><span style="white-space:pre-line">Notes: অবশ্যই Facebook এবং Telegram এ যোগ্য হবেন</span></div>
 
             <div class="link-card" style="--bg:#0866FF;--c:#0866FF"><div class="link-left"><span class="ic" style="--bg:#0866FF"><img src="https://cdn.simpleicons.org/facebook/ffffff" alt=""><i class="live"></i></span><div class="link-info"><strong>Facebook</strong><small>fhmobeen</small></div></div><span class="act"><a class="btn social-button" href="https://www.facebook.com/share/18zbU5joxt/" target="_blank" rel="noopener noreferrer">Follow</a><span class="tick">✓</span></span></div>
 <div class="link-card" style="--bg:#E4405F;--c:#E4405F"><div class="link-left"><span class="ic" style="--bg:#E4405F"><img src="https://cdn.simpleicons.org/instagram/ffffff" alt=""><i class="live"></i></span><div class="link-info"><strong>Instagram</strong><small>fhmobeen</small></div></div><span class="act"><a class="btn social-button" href="https://www. instagram.com/fhmobeen" target="_blank" rel="noopener noreferrer">Follow</a><span class="tick">✓</span></span></div>
@@ -548,15 +549,18 @@ updatePreview();
 })();
 </script>
 <div style="max-width:600px;margin:14px auto 26px;padding:14px 18px;border:1.5px dashed #15803d;border-radius:16px;background:#f0fdf4;color:#14532d;text-align:center;font:600 15px/1.7 'Hind Siliguri',sans-serif">📝 পরবর্তী পেজে যেতে আপনার ডিটেলস লিখে <b>Send</b> বাটনে ক্লিক করুন</div>
-<div id="helpBox" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(6,40,24,.75);align-items:center;justify-content:center;padding:20px">
-<div style="width:100%;max-width:320px;background:#fff;color:#111;border-radius:22px;padding:20px;text-align:center">
-<strong>হেল্পলাইন</strong><p>Telegram: @ceonasir</p>
-<a class="fbtn" href="https://t.me/ceonasir" target="_blank" rel="noopener noreferrer">Telegram-এ মেসেজ করুন</a>
-<button type="button" id="helpClose" class="fbtn" style="background:#64748b">বন্ধ করুন</button></div></div>
+<div id="helpBox" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(10,20,50,.75);align-items:center;justify-content:center;padding:20px;overflow:auto">
+<div style="width:100%;max-width:330px;margin:auto;background:#fff;color:#1f2937;border-radius:22px;padding:22px 18px;text-align:center;font-family:'Hind Siliguri',sans-serif;line-height:1.7">
+<div style="font-size:20px;font-weight:700">হেল্পলাইন</div>
+<div style="margin-top:14px;padding:12px;border-radius:14px;background:#ecfdf5;color:#065f46">✅ টেকনিক্যাল সমস্যার জন্য <b>কোনো চার্জ প্রযোজ্য নয়।</b></div>
+<div style="margin-top:10px;padding:12px;border-radius:14px;background:#fff7ed;color:#9a3412">✏️ ম্যানুয়াল আপডেট, অর্থাৎ আপনার পছন্দমতো যেকোনো পরিবর্তনের জন্য <b>২০০ টাকা</b> চার্জ প্রযোজ্য।</div>
+<p style="margin:18px 0 10px;font-weight:700">জরুরি প্রয়োজনে যোগাযোগ করুন</p>
+<a href="https://t.me/ceonasir" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:9px;padding:11px 22px;border-radius:999px;background:#229ED9;color:#fff;font-weight:700;text-decoration:none"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3l-3.3 15.5c-.2 1.1-.9 1.4-1.8.9l-5-3.700-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.300 1.1 11.700c-1.100-.3-1.100-1.100.2-1.600l19.200-7.400c.9-.3 1.700.2 1.400 1.600z"/></svg>Contact With Me</a>
+<div><button type="button" id="helpClose" style="margin-top:14px;padding:8px 20px;border:0;border-radius:999px;background:#e5e7eb;color:#374151;font:700 14px 'Hind Siliguri',sans-serif;cursor:pointer">বন্ধ করুন</button></div></div></div>
 <style>
-.fbtn{display:inline-block;margin:8px 4px 0;padding:9px 18px;border:0;border-radius:999px;background:#15803d;color:#fff;font:700 14px 'Hind Siliguri',sans-serif;text-decoration:none;cursor:pointer}
-.fside{position:relative;z-index:3;height:0;display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding:8px 8px 0}
-.fside button{flex:none;width:44px;height:44px;padding:10px;border:0;border-radius:50%;color:#fff;background:linear-gradient(135deg,#15803d,#14532d);box-shadow:0 4px 12px rgba(21,128,61,.3);cursor:pointer}
+.fside{position:relative;z-index:3;height:0;display:flex;justify-content:flex-end;align-items:flex-start;gap:7px;padding:8px 8px 0}
+.fside button{flex:none;width:39px;height:39px;padding:9px;border:0;border-radius:50%;color:#fff;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+#shareBtn{background:linear-gradient(135deg,#2563eb,#7c3aed)}#helpBtn{background:linear-gradient(135deg,#f59e0b,#e11d48)}
 </style>
 <script>
 (function(){
