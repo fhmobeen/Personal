@@ -24,6 +24,7 @@ legend{float:left;width:100%;padding:0 0 10px;font-weight:800;font-size:17px;bor
 .smenu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.smenu button{display:flex;gap:8px;align-items:center;margin:0;padding:9px;background:#f3f4fd;color:#1c2140}
 .srow{margin-top:16px;padding:14px;border:1.5px solid #e1e4f7;border-radius:14px}.shead{display:flex;align-items:center;gap:10px}.shead button{margin:0 0 0 auto;padding:8px 12px}
 #msg{text-align:center;padding:9px;background:#fef3c7}#msg:empty{display:none}
+#backBtn{margin:0 0 12px;background:#fff;color:#3730a3;box-shadow:0 3px 10px #3730a31f}
 </style>
 
 </head><body>
@@ -31,6 +32,7 @@ legend{float:left;width:100%;padding:0 0 10px;font-weight:800;font-size:17px;bor
 <button type="button" id="menuBtn" class="hide" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
 <nav id="side"><button type="button" id="goDash"><i class="fa-solid fa-chart-pie"></i> ড্যাশবোর্ড</button><button type="button" id="goList"><i class="fa-solid fa-users"></i> ইউজার লিস্ট</button><button type="button" id="goAdd"><i class="fa-solid fa-user-plus"></i> অ্যাড ইউজার</button><button type="button" id="goGroups"><i class="fa-solid fa-layer-group"></i> গ্রুপ</button><button type="button" id="goMove"><i class="fa-solid fa-right-left"></i> ইউজার মুভ</button></nav>
 <main>
+<button type="button" id="backBtn" class="hide"><i class="fa-solid fa-arrow-left"></i> পেছনে</button>
 <h2><span id="title">Dashboard</span></h2>
 <div class="hide" id="homeBox"><div class="stat"><div class="total"><i class="fa-solid fa-users"></i> মোট ইউজার<b id="count">0</b></div><button type="button" id="groupsCard"><i class="fa-solid fa-layer-group"></i> মোট গ্রুপ<b id="gcount" style="display:block;font-size:38px">0</b></button><button id="add"><b><i class="fa-solid fa-user-plus"></i></b>ইউজার ক্রিয়েট করুন</button></div>
 <button class="gray" id="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button></div>
@@ -43,6 +45,7 @@ legend{float:left;width:100%;padding:0 0 10px;font-weight:800;font-size:17px;bor
 <div id="fields"></div>
 <button id="save"><i class="fa-solid fa-cloud-arrow-up"></i> Save to GitHub</button><button class="gray" id="cancel"><i class="fa-solid fa-xmark"></i> Cancel</button></div>
 <div class="hide" id="groupsBox"><input id="gname" placeholder="নতুন গ্রুপের নাম"><button id="gadd"><i class="fa-solid fa-folder-plus"></i> গ্রুপ ক্রিয়েট</button><div id="glist"></div></div>
+<div class="hide" id="groupBox"><div id="members"></div></div>
 <div class="hide" id="moveBox"><label><i class="fa-solid fa-user"></i> ইউজার</label><select id="muser"></select><label><i class="fa-solid fa-folder"></i> কোন গ্রুপে</label><select id="mgroup"></select><button id="mbtn"><i class="fa-solid fa-right-left"></i> মুভ করুন</button></div>
 </main>
 <script>
@@ -53,7 +56,22 @@ const $ = id => document.getElementById(id);
 let cfg = null, users = [], editing = null;
 
 const say = t => $("msg").textContent = t;
-const show = id => { ["homeBox","listBox","editor","groupsBox","moveBox"].forEach(x => $(x).classList.toggle("hide", x !== id)); $("menuBtn").classList.remove("hide"); $("title").textContent = id === "homeBox" ? "Dashboard" : id === "listBox" ? "User List" : id === "groupsBox" ? "Groups" : id === "moveBox" ? "Move User" : editing ? "Edit User" : "Add New User"; $("side").classList.remove("open"); };
+const paint = id => { ["homeBox","listBox","editor","groupsBox","groupBox","moveBox"].forEach(x => $(x).classList.toggle("hide", x !== id)); $("menuBtn").classList.remove("hide"); $("title").textContent = id === "homeBox" ? "Dashboard" : id === "listBox" ? "User List" : id === "groupsBox" ? "Groups" : id === "groupBox" ? openGroup : id === "moveBox" ? "Move User" : editing ? "Edit User" : "Add New User"; $("side").classList.remove("open"); };
+
+// পেছনে যাওয়া: ফোনের ব্যাক বাটনও কাজ করবে
+let view = "homeBox";
+history.replaceState({v:view}, "");
+function show(id){
+  if (id !== view) history.pushState({v:id, g:openGroup}, "");
+  view = id; paint(id); $("backBtn").classList.toggle("hide", id === "homeBox");
+}
+window.onpopstate = e => {
+  let id = e.state && e.state.v || "homeBox";
+  if (e.state && e.state.g) openGroup = e.state.g;
+  if (id === "editor") id = "homeBox";
+  if (id === "groupBox" && !groups.groups.includes(openGroup)) id = "groupsBox";
+  view = id; draw(); paint(id); $("backBtn").classList.toggle("hide", id === "homeBox");
+};
 
 // প্রোফাইল ক্লিক গোনা (Abacus ফ্রি সার্ভিস)
 const counterUrl = (type, slug) => "https://abacus.jasoncameron.dev/" + type + "/" + (cfg.owner + "-" + cfg.repo).replace(/[^\w.-]/g,"").slice(0,64) + "/" + (/^[\w.-]{1,60}$/.test(slug) ? "u-" + slug : "h-" + [...slug].reduce((h,c) => Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0, 2166136261));
@@ -261,17 +279,20 @@ function moveSelect(slug){
 function drawGroups(){
   $("gcount").textContent = groups.groups.length;
   $("glist").replaceChildren(...groups.groups.map(g => {
-    const box = el("div","","group"), head = el("div","","ghead"), mine = users.filter(u => groupOf(u.slug) === g);
-    const name = deco(el("button", g + " (" + mine.length + ")", "gray"), "folder"); name.onclick = () => { openGroup = openGroup === g ? null : g; drawGroups(); };
+    const box = el("div","","group"), head = el("div","","ghead"), n = users.filter(u => groupOf(u.slug) === g).length;
+    const name = deco(el("button", g + " (" + n + " জন)  ›", "gray"), "folder"); name.onclick = () => { openGroup = g; drawGroups(); show("groupBox"); scrollTo(0,0); };
     const del = deco(el("button","Delete","red"), "trash-can");
     del.onclick = () => { if (confirm(g + " - গ্রুপটি ডিলিট করবেন? ইউজাররা ডিলিট হবে না।")) saveGroups(d => { d.groups = d.groups.filter(x => x !== g); for (const k in d.members) if (d.members[k] === g) delete d.members[k]; }, "✅ গ্রুপ ডিলিট হয়েছে").catch(e => say(e.message)); };
     head.append(name, del); box.append(head);
-    if (openGroup === g){
-      if (!mine.length) box.append(el("small","এই গ্রুপে কোনো ইউজার নেই"));
-      mine.forEach(u => box.append(el("strong", u.data.name), moveSelect(u.slug)));
-    }
     return box;
   }));
+  const mine = users.filter(u => openGroup && groupOf(u.slug) === openGroup);
+  $("members").replaceChildren(...(mine.length ? mine.map(u => {
+    const card = el("div","","group"), see = deco(el("a","View","b gray"), "eye"), edit = deco(el("button","Edit"), "pen-to-square");
+    see.href = siteUrl(u.slug); see.target = "_blank"; edit.onclick = () => openEditor(u);
+    card.append(el("strong", u.data.name), el("small", u.slug + " • " + u.data.phone), el("br"), see, edit, moveSelect(u.slug));
+    return card;
+  }) : [el("div","এই গ্রুপে কোনো ইউজার নেই","group")]));
   const picked = $("muser").value;
   $("muser").replaceChildren(...users.map(u => option(u.slug, u.data.name + " (" + (groupOf(u.slug) || "গ্রুপ ছাড়া") + ")")));
   if (users.some(u => u.slug === picked)) $("muser").value = picked;
@@ -284,6 +305,7 @@ $("gadd").onclick = () => {
   saveGroups(d => { if (!d.groups.includes(n)) d.groups.push(n); }, "✅ গ্রুপ তৈরি হয়েছে").then(() => $("gname").value = "").catch(e => say(e.message));
 };
 $("mbtn").onclick = () => { if (!$("muser").value) return say("কোনো ইউজার নেই"); move($("muser").value, $("mgroup").value); };
+$("backBtn").onclick = () => history.back();
 $("groupsCard").onclick = $("goGroups").onclick = () => { say(""); show("groupsBox"); };
 $("goMove").onclick = () => { say(""); show("moveBox"); };
 
