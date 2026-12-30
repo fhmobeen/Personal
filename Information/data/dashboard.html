@@ -30,6 +30,9 @@ textarea{display:block;width:100%;margin:7px 0 4px;padding:12px;border:1.5px sol
 .qr{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px}.qr img{width:104px;height:104px;border:1px solid #e1e4f7;border-radius:10px}
 .user{flex-direction:column}.utop{display:flex;align-items:center;gap:14px}.utop>img{width:64px;height:64px;border-radius:50%;object-fit:cover}.utop .qr{margin:0;gap:8px}.utop .qr img{width:64px;height:64px}.line{display:block;margin-top:2px}
 .dl{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:10px;background:#eef1fb;color:#4f46e5}.ghead>button:not(.gray){flex:none;margin:0}
+.sbar{display:flex;gap:8px;align-items:center;margin-bottom:14px}.sbar input{flex:1;min-width:0;margin:0}.sbar button{flex:none;width:46px;height:46px;margin:0;padding:0}
+.user .utop{align-items:flex-start;gap:12px}.user .utop>img{width:56px;height:56px;flex:none}.utop>div:not(.qr){flex:1;min-width:0}.user .utop .qr{flex:none;flex-direction:column;margin:0;gap:6px}.utop .qr img{cursor:zoom-in}
+.qrover{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,12,50,.8)}.qrover>div{width:100%;max-width:340px;padding:18px;text-align:center;background:#fff;border-radius:20px}.qrover img{display:block;width:100%;margin:10px 0}
 </style>
 
 </head><body>
@@ -50,7 +53,9 @@ textarea{display:block;width:100%;margin:7px 0 4px;padding:12px;border:1.5px sol
 <div id="fields"></div>
 <button id="save"><i class="fa-solid fa-cloud-arrow-up"></i> Save to GitHub</button><button class="gray" id="cancel"><i class="fa-solid fa-xmark"></i> Cancel</button></div>
 <div class="hide" id="groupsBox"><input id="gname" placeholder="নতুন গ্রুপের নাম"><button id="gadd"><i class="fa-solid fa-folder-plus"></i> গ্রুপ ক্রিয়েট</button><div id="glist"></div></div>
-<div class="hide" id="groupBox"><input id="gsearch" placeholder="🔍 এই গ্রুপে ইউজার খুঁজুন"><div class="group"><input id="sname" placeholder="নতুন সাব-গ্রুপের নাম"><button id="sadd"><i class="fa-solid fa-folder-plus"></i> সাব-গ্রুপ তৈরি</button></div><div id="subs"></div><div id="members"></div></div>
+<div class="hide" id="groupBox"><div class="sbar"><input id="gsearch" placeholder="🔍 ইউজার খুঁজুন"><button type="button" id="gnew" title="নতুন গ্রুপ" aria-label="নতুন গ্রুপ"><i class="fa-solid fa-folder-plus"></i></button><button type="button" id="gedit" title="গ্রুপের নাম এডিট" aria-label="গ্রুপের নাম এডিট"><i class="fa-solid fa-pen"></i></button></div>
+<div class="group hide" id="newRow"><input id="sname" placeholder="নতুন গ্রুপের নাম"><button id="sadd">তৈরি করুন</button></div>
+<div class="group hide" id="editRow"><input id="rname" placeholder="গ্রুপের নতুন নাম"><button id="rsave">নাম সেভ করুন</button></div><div id="subs"></div><div id="members"></div></div>
 <div class="hide" id="moveBox"><label><i class="fa-solid fa-user"></i> ইউজার</label><select id="muser"></select><label><i class="fa-solid fa-folder"></i> কোন গ্রুপে</label><select id="mgroup"></select><button id="mbtn"><i class="fa-solid fa-right-left"></i> মুভ করুন</button></div>
 </main>
 <script>
@@ -75,7 +80,7 @@ window.onpopstate = e => {
   if (e.state && e.state.g) openGroup = e.state.g;
   if (id === "editor") id = "homeBox";
   if (id === "groupBox" && !groups.groups.includes(openGroup)) id = "groupsBox";
-  view = id; viewG = openGroup; $("gsearch").value = ""; draw(); paint(id); $("backBtn").classList.toggle("hide", id === "homeBox");
+  view = id; viewG = openGroup; $("gsearch").value = ""; closeRows(); draw(); paint(id); $("backBtn").classList.toggle("hide", id === "homeBox");
 };
 
 // প্রোফাইল ক্লিক গোনা (Abacus ফ্রি সার্ভিস)
@@ -147,7 +152,14 @@ function qrBlock(slug){
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (code.isDark(y, x)) g.fillRect((x + 4) * px, (y + 4) * px, px, px);
   const img = el("img"), a = el("a","","dl"); a.title = "QR ডাউনলোড"; a.setAttribute("aria-label", a.title); img.src = a.href = c.toDataURL("image/png"); img.alt = "QR"; a.download = slug + "-qr.png";
   a.append(fa("download")); box.append(img, a);
+  img.onclick = e => { e.stopPropagation(); showQr(img.src, slug); };
   return box;
+}
+function showQr(src, slug){
+  const over = el("div","","qrover"), card = el("div"), big = el("img"), a = deco(el("a","ডাউনলোড","b"), "download"), x = el("button","বন্ধ করুন","gray");
+  big.src = a.href = src; big.alt = "QR"; a.download = slug + "-qr.png"; x.onclick = () => over.remove();
+  over.onclick = e => { if (e.target === over) over.remove(); };
+  card.append(el("strong", slug), big, a, x); over.append(card); document.body.append(over);
 }
 function draw(){
   const q = $("search").value.toLowerCase();
@@ -160,9 +172,9 @@ function draw(){
     const view = deco(el("a","View","b gray"), "eye"); view.href = siteUrl(u.slug); view.target = "_blank";
     const edit = deco(el("button","Edit"), "pen-to-square"); edit.onclick = () => openEditor(u);
     const del = deco(el("button","Delete","red"), "trash-can"); del.onclick = () => remove(u).catch(e => say(e.message));
-    const top = el("div","","utop"); top.append(img, qrBlock(u.slug));
-    info.append(view, edit, del, moveSelect(u.slug)); row.append(top, info);
-    const hits = el("div","","hits hide"); info.append(hits);
+    const top = el("div","","utop"); top.append(img, info, qrBlock(u.slug));
+    const acts = el("div"); acts.append(view, edit, del, moveSelect(u.slug)); row.append(top, acts);
+    const hits = el("div","","hits hide"); acts.append(hits);
     row.onclick = e => { if (e.target.closest("a,button,select")) return; hits.classList.toggle("hide"); if (!hits.classList.contains("hide")) showHits(u, hits); };
     return row;
   }));
@@ -300,11 +312,12 @@ const label = g => (g || "").split("/").join(" › ");
 const groupOptions = () => [option("", "গ্রুপ ছাড়া"), ...[...groups.groups].sort().map(g => option(g, label(g)))];
 const parentOf = g => { const p = g.slice(0, Math.max(g.lastIndexOf("/"), 0)); return groups.groups.includes(p) ? p : ""; };
 const inGroup = (u, g) => groupOf(u.slug) === g || groupOf(u.slug).startsWith(g + "/");
-const openG = g => { openGroup = g; $("gsearch").value = ""; drawGroups(); show("groupBox"); scrollTo(0,0); };
+const closeRows = () => ["newRow","editRow"].forEach(x => $(x).classList.add("hide"));
+const openG = g => { closeRows(); openGroup = g; $("gsearch").value = ""; drawGroups(); show("groupBox"); scrollTo(0,0); };
 function groupRow(g){
   const box = el("div","","group"), head = el("div","","ghead"), n = users.filter(u => inGroup(u, g)).length;
   const name = deco(el("button", g.slice(parentOf(g) ? parentOf(g).length + 1 : 0) + " (" + n + " জন)", "gray"), "folder"); name.onclick = () => openG(g);
-  const sub = el("button"); sub.append(fa("folder-tree")); sub.title = "সাব-গ্রুপ"; sub.setAttribute("aria-label", sub.title); sub.onclick = () => { openG(g); $("sname").focus(); };
+  const sub = el("button"); sub.append(fa("folder-tree")); sub.title = "সাব-গ্রুপ"; sub.setAttribute("aria-label", sub.title); sub.onclick = () => { openG(g); $("newRow").classList.remove("hide"); $("sname").focus(); };
   const del = el("button","","red"); del.append(fa("trash-can")); del.title = "Delete"; del.setAttribute("aria-label", "Delete");
   const gone = x => x === g || x.startsWith(g + "/");
   del.onclick = () => { if (confirm(g + " - গ্রুপ ও এর সব সাব-গ্রুপ ডিলিট করবেন? ইউজাররা ডিলিট হবে না।")) saveGroups(d => { d.groups = d.groups.filter(x => !gone(x)); for (const k in d.members) if (gone(d.members[k])) delete d.members[k]; }, "✅ গ্রুপ ডিলিট হয়েছে").catch(e => say(e.message)); };
@@ -334,6 +347,18 @@ function drawGroups(){
   $("mgroup").replaceChildren(...groupOptions());
 }
 $("gsearch").oninput = drawGroups;
+$("gnew").onclick = () => { $("editRow").classList.add("hide"); $("newRow").classList.toggle("hide"); $("sname").focus(); };
+$("gedit").onclick = () => { $("newRow").classList.add("hide"); $("editRow").classList.toggle("hide"); $("rname").value = openGroup.split("/").pop(); $("rname").focus(); };
+$("rsave").onclick = () => {
+  const old = openGroup, n = $("rname").value.trim(), p = parentOf(old), full = p ? p + "/" + n : n;
+  if (!n || n.includes("/")) return say("গ্রুপের নাম লিখুন (/ ছাড়া)");
+  if (full === old) return closeRows();
+  if (groups.groups.includes(full)) return say("এই নামের গ্রুপ আগে থেকেই আছে");
+  const renamed = x => x === old ? full : x.startsWith(old + "/") ? full + x.slice(old.length) : x;
+  saveGroups(d => { d.groups = d.groups.map(renamed); for (const k in d.members) d.members[k] = renamed(d.members[k]); }, "✅ নাম বদলানো হয়েছে").then(() => {
+    openGroup = viewG = full; history.replaceState({v:"groupBox", g:full}, ""); closeRows(); draw(); paint("groupBox");
+  }).catch(e => say(e.message));
+};
 $("sadd").onclick = () => {
   const n = $("sname").value.trim(), full = openGroup + "/" + n;
   if (!n || n.includes("/")) return say("সাব-গ্রুপের নাম লিখুন (/ ছাড়া)");
