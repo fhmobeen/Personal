@@ -323,7 +323,7 @@ input,button{font-family:inherit}
         alt="Cover Photo">
     </div>
 
-    <div class="fside"><button type="button" id="qrBtn" aria-label="আমার QR কোড"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm5 0h3v3h-3zm-5 5h3v3h-3zm5 0h3v3h-3z"/></svg></button><button type="button" id="friendsBtn">My Friend</button></div>
+    <div class="fside"><button type="button" id="shareBtn" aria-label="প্রোফাইল শেয়ার"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor"><path d="M18 16a3 3 0 0 0-2.2 1l-6.9-4a3 3 0 0 0 0-2l6.9-4A3 3 0 1 0 15 5q0 .5.1 1L8.2 10a3 3 0 1 0 0 4l6.9 4q-.1.5-.1 1a3 3 0 1 0 3-3z"/></svg></button><button type="button" id="helpBtn" aria-label="হেল্পলাইন"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor"><path d="M12 2a9 9 0 0 0-9 9v6a3 3 0 0 0 3 3h3v-8H5v-1a7 7 0 0 1 14 0v1h-4v8h4v1h-6v2h6a2 2 0 0 0 2-2V11a9 9 0 0 0-9-9z"/></svg></button></div>
 
     <!-- PROFILE PHOTO AND BATCH -->
     <div class="profile-area">
@@ -547,89 +547,28 @@ updatePreview();
   fit();
 })();
 </script>
-<div id="friendBox" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(6,40,24,.8);overflow:auto;padding:20px">
-<div style="max-width:360px;margin:auto;background:#fff;color:#111;border-radius:22px;padding:18px;text-align:center">
-<strong id="fTitle"></strong><p id="fMsg" style="font-weight:400"></p>
-<div id="myQr"></div><div id="myInfo"><img id="myPic" alt="" style="width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #15803d"><div id="myName" style="font-weight:700"></div><button type="button" id="fShare" class="fbtn">↗ শেয়ার</button></div>
-<div id="fList"></div><button type="button" id="fAdd" class="fbtn">Add</button>
-<div id="fScan"><button type="button" id="fCam" class="fbtn">📷 ক্যামেরা</button><button type="button" id="fGal" class="fbtn">🖼 গ্যালারি</button><input type="file" id="fFile" accept="image/*" hidden><div id="reader" style="margin-top:12px"></div></div>
-<button type="button" id="fClose" class="fbtn" style="background:#64748b">বন্ধ করুন</button></div></div>
+<div style="max-width:600px;margin:14px auto 26px;padding:14px 18px;border:1.5px dashed #15803d;border-radius:16px;background:#f0fdf4;color:#14532d;text-align:center;font:600 15px/1.7 'Hind Siliguri',sans-serif">📝 পরবর্তী পেজে যেতে আপনার ডিটেলস লিখে <b>Send</b> বাটনে ক্লিক করুন</div>
+<div id="helpBox" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(6,40,24,.75);align-items:center;justify-content:center;padding:20px">
+<div style="width:100%;max-width:320px;background:#fff;color:#111;border-radius:22px;padding:20px;text-align:center">
+<strong>হেল্পলাইন</strong><p>Telegram: @ceonasir</p>
+<a class="fbtn" href="https://t.me/ceonasir" target="_blank" rel="noopener noreferrer">Telegram-এ মেসেজ করুন</a>
+<button type="button" id="helpClose" class="fbtn" style="background:#64748b">বন্ধ করুন</button></div></div>
 <style>
 .fbtn{display:inline-block;margin:8px 4px 0;padding:9px 18px;border:0;border-radius:999px;background:#15803d;color:#fff;font:700 14px 'Hind Siliguri',sans-serif;text-decoration:none;cursor:pointer}
-.fside{position:relative;z-index:3;height:0;display:flex;flex-direction:column;align-items:flex-end;gap:8px;padding:8px 8px 0}
-.fside button{flex:none;border:1.5px solid #15803d;background:#fff;color:#14532d;border-radius:999px;box-shadow:0 4px 12px rgba(21,128,61,.22);font:700 13px 'Hind Siliguri',sans-serif;cursor:pointer}
-#qrBtn{width:42px;height:42px;padding:9px;background:linear-gradient(135deg,#15803d,#14532d);color:#fff}#friendsBtn{padding:6px 11px}
-.frow{border:1px solid #dcfce7;border-radius:14px;padding:10px;margin-top:10px;overflow-wrap:anywhere}
+.fside{position:relative;z-index:3;height:0;display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding:8px 8px 0}
+.fside button{flex:none;width:44px;height:44px;padding:10px;border:0;border-radius:50%;color:#fff;background:linear-gradient(135deg,#15803d,#14532d);box-shadow:0 4px 12px rgba(21,128,61,.3);cursor:pointer}
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 (function(){
-  var q = function(id){ return document.getElementById(id); }, cam = null, starting = Promise.resolve();
-  var me = location.href.split(/[?#]/)[0].replace(/index\.html$/, ""), KEY = "friends:" + me;
-  var isTg = function(u){ return /^https:\/\/(t\.me|telegram\.me)\//i.test(u || ""); };
-  function read(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ return []; } }
-  function write(list){ try { localStorage.setItem(KEY, JSON.stringify(list)); } catch(e){ q("fMsg").textContent = "এই ব্রাউজারে সেভ করা যায়নি"; } }
-  function stop(){ return starting.then(function(){ var c = cam; cam = null; if (c && c.isScanning) return c.stop().then(function(){ c.clear(); }); }).catch(function(){}); }
-  function view(name, title){
-    q("friendBox").style.display = "block"; q("fTitle").textContent = title; q("fMsg").textContent = "";
-    q("myQr").style.display = q("myInfo").style.display = name === "qr" ? "" : "none";
-    q("fList").style.display = q("fAdd").style.display = name === "list" ? "" : "none";
-    q("fScan").style.display = name === "scan" ? "" : "none";
-  }
-  function button(text, href){ var a = document.createElement(href ? "a" : "button"); a.className = "fbtn"; a.textContent = text; if (href){ a.href = href; a.target = "_blank"; a.rel = "noopener"; } else a.type = "button"; return a; }
-  function list(){
-    stop(); view("list", "My Friend"); var all = read(); q("fList").textContent = all.length ? "" : "এখনো কোনো ফ্রেন্ড যোগ করা হয়নি";
-    all.forEach(function(f, i){
-      var row = document.createElement("div"), name = document.createElement("div"), del = button("মুছুন");
-      row.className = "frow"; name.textContent = f.name; row.append(name);
-      if (isTg(f.tg)) row.append(button("Telegram মেসেজ", f.tg));
-      if (f.url) row.append(button("প্রোফাইল", f.url));
-      del.style.background = "#e11d48"; del.onclick = function(){ all.splice(i, 1); write(all); list(); }; row.append(del); q("fList").append(row);
-    });
-  }
-  function add(f){ var all = read().filter(function(x){ return (x.url || x.tg) !== (f.url || f.tg); }); all.push(f); write(all); list(); q("fMsg").textContent = "✅ যোগ হয়েছে"; }
-  function found(text){
-    stop().then(function(){
-      if (isTg(text)) return add({name:text.split("/").pop(), tg:text});
-      var url; try { url = new URL(text); url = new URL(url.pathname.replace(/\/?(index\.html)?$/, "/"), url.origin); } catch(e){}
-      if (!url || url.href.indexOf(new URL("../", me).href) !== 0 || url.href === new URL(me).href){ q("fMsg").textContent = "এই QR কোড যোগ করা যাবে না"; return; }
-      return fetch(new URL("data.json", url), {cache:"no-store"}).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(d){
-        var t = (d.socials || []).concat(d.more || []).filter(function(s){ return s.id === "telegram" && isTg(s.link); })[0];
-        add({name:d.name, url:url.href, tg:t ? t.link : ""});
-      }).catch(function(){ q("fMsg").textContent = "তথ্য আনা যায়নি"; });
-    });
-  }
-  function camera(){
-    stop().then(function(){
-      if (!window.Html5Qrcode){ q("fMsg").textContent = "স্ক্যানার লোড হয়নি"; return; }
-      var c = new Html5Qrcode("reader"), done = false; cam = c; q("fMsg").textContent = "QR কোড ক্যামেরার সামনে ধরুন";
-      starting = c.start({facingMode:"environment"}, {fps:10, qrbox:200}, function(t){ if (!done){ done = true; found(t); } }).catch(function(){ q("fMsg").textContent = "ক্যামেরা চালু হয়নি। অনুমতি দিন বা গ্যালারি ব্যবহার করুন।"; });
-    });
-  }
-  q("qrBtn").onclick = function(){
-    stop(); view("qr", "আমার QR কোড");
-    var pic = document.querySelector(".profile-picture"), h = document.querySelector(".name-section h1");
-    q("myPic").src = pic ? pic.src : ""; q("myName").textContent = h ? h.textContent : "";
-    if (window.qrcode){ var code = qrcode(0, "M"); code.addData(me); code.make(); q("myQr").innerHTML = code.createImgTag(5, 10); } else q("fMsg").textContent = "QR লোড হয়নি";
+  var q = function(id){ return document.getElementById(id); };
+  var me = location.href.split(/[?#]/)[0].replace(/index\.html$/, "");
+  q("shareBtn").onclick = function(){
+    if (navigator.share) navigator.share({title:document.title, url:me}).catch(function(){});
+    else if (navigator.clipboard) navigator.clipboard.writeText(me).then(function(){ alert("লিংক কপি হয়েছে"); });
+    else prompt("লিংকটি কপি করুন", me);
   };
-  q("friendsBtn").onclick = list;
-  q("fShare").onclick = function(){
-    if (navigator.share) navigator.share({title:q("myName").textContent, url:me}).catch(function(){});
-    else if (navigator.clipboard) navigator.clipboard.writeText(me).then(function(){ q("fMsg").textContent = "লিংক কপি হয়েছে"; });
-    else q("fMsg").textContent = me;
-  };
-  q("fAdd").onclick = function(){ view("scan", "Add Friend"); camera(); };
-  q("fCam").onclick = camera;
-  q("fGal").onclick = function(){ stop(); q("fFile").click(); };
-  q("fFile").onchange = function(){
-    var file = this.files[0]; this.value = ""; if (!file) return;
-    stop().then(function(){
-      if (!window.Html5Qrcode){ q("fMsg").textContent = "স্ক্যানার লোড হয়নি"; return; }
-      new Html5Qrcode("reader").scanFile(file, false).then(found).catch(function(){ q("fMsg").textContent = "ছবিতে QR কোড পাওয়া যায়নি"; });
-    });
-  };
-  q("fClose").onclick = function(){ stop(); q("friendBox").style.display = "none"; };
+  q("helpBtn").onclick = function(){ q("helpBox").style.display = "flex"; };
+  q("helpClose").onclick = function(){ q("helpBox").style.display = "none"; };
 })();
 </script>
 <script>fetch("https://abacus.jasoncameron.dev/hit/fhmobeen-Personal/u-Mobeen").catch(()=>{})</script></body>
