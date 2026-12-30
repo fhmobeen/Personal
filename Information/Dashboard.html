@@ -48,8 +48,18 @@ button,.b,.gray{background:#000;color:#fff;border:2px solid #000}
 small{color:#444}
 #msg{background:#000;color:#fff}
 #connect{display:block;margin:18px auto 0;padding:12px 48px;font-size:17px;border-radius:30px}
+#menuBtn{position:fixed;left:10px;top:10px;z-index:20;margin:0;background:#fff;color:#000;font-size:20px}
+#side{position:fixed;top:0;bottom:0;left:0;width:230px;z-index:30;background:#000;padding:20px 14px;transform:translateX(-105%);transition:.25s}
+#side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
+#side button{display:block;width:100%;margin:0 0 10px;text-align:left;background:#000;border-color:#fff;color:#fff;padding:12px}
+.stat{display:flex;gap:12px;margin-bottom:12px}.stat>*{flex:1}
+.total{background:#000;color:#fff;border-radius:14px;padding:12px;text-align:center}.total b{display:block;font-size:34px}
+.stat #add{margin:0;border-radius:14px;background:#fff;color:#000;border:2px dashed #000;font-size:16px}
+.user{cursor:pointer}.hits{margin-top:8px;padding:10px;border:2px solid #000;border-radius:10px;font-weight:700}
 </style></head><body>
 <header>MEMBER OF STUDENT LEAGUE<address>1 No. Ward, Jamalpur Sadar-2000, Jamalpur, Bangladesh</address></header><div id="msg"></div>
+<button type="button" id="menuBtn" class="hide" aria-label="Menu">☰</button>
+<nav id="side"><button type="button" id="goDash">📊 ড্যাশবোর্ড</button><button type="button" id="goAdd">➕ অ্যাড ইউজার</button></nav>
 <main>
 <h2><span>Dashboard</span></h2>
 <div class="box" id="login"><h3>Connect GitHub</h3>
@@ -70,8 +80,8 @@ small{color:#444}
 <label><input type="checkbox" id="remember" style="width:auto"> Remember on this device (your own device only)</label>
 <button id="connect">Connect</button></div>
 
-<div class="box hide" id="listBox"><h3>All Users (<span id="count">0</span>)</h3>
-<input id="search" placeholder="Search users"><button id="add">➕ New User</button><button class="gray" id="logout">Logout</button>
+<div class="box hide" id="listBox"><div class="stat"><div class="total">মোট ইউজার<b id="count">0</b></div><button id="add">➕ অ্যাড ইউজার</button></div>
+<input id="search" placeholder="ইউজার খুঁজুন"><button class="gray" id="logout">Logout</button>
 <div id="list"></div></div>
 
 <div class="box hide" id="editor"><h3 id="etitle"></h3>
@@ -87,7 +97,19 @@ const $ = id => document.getElementById(id);
 let cfg = null, users = [], editing = null;
 
 const say = t => $("msg").textContent = t;
-const show = id => ["login","listBox","editor"].forEach(x => $(x).classList.toggle("hide", x !== id));
+const show = id => { ["login","listBox","editor"].forEach(x => $(x).classList.toggle("hide", x !== id)); $("menuBtn").classList.toggle("hide", id === "login"); $("side").classList.remove("open"); };
+
+// প্রোফাইল ক্লিক গোনা (Abacus ফ্রি সার্ভিস)
+const counterUrl = (type, slug) => "https://abacus.jasoncameron.dev/" + type + "/" + (cfg.owner + "-" + cfg.repo).replace(/[^\w.-]/g,"").slice(0,64) + "/" + ("u-" + slug).slice(0,64);
+async function showHits(u, box){
+  box.textContent = "লোড হচ্ছে...";
+  try {
+    const r = await fetch(counterUrl("get", u.slug), {cache:"no-store"});
+    if (!r.ok && r.status !== 404) throw new Error();
+    const n = r.status === 404 ? 0 : (await r.json()).value;
+    box.textContent = "👁 প্রোফাইল খোলা হয়েছে: " + n + " বার";
+  } catch(e){ box.textContent = "সংখ্যা আনা যায়নি, পরে আবার চেষ্টা করুন"; }
+}
 const b64 = s => { let r=""; new TextEncoder().encode(s).forEach(c => r += String.fromCharCode(c)); return btoa(r); };
 const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")), c => c.charCodeAt(0)));
 
@@ -107,10 +129,12 @@ async function putFile(path, text){
 }
 const siteUrl = slug => "https://" + cfg.owner + ".github.io/" + (cfg.repo.toLowerCase() === cfg.owner.toLowerCase()+".github.io" ? "" : cfg.repo + "/") + "users/" + slug + "/";
 
-function render(data){
+function render(data, slug){
   const html = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   const js = s => JSON.stringify(String(s)).slice(1,-1).replace(/</g,"\\u003c").replace(/`/g,"\\`").replace(/\$\{/g,"\\${");
-  return TEMPLATE.replace(/\{\{(js:)?(\w+)\}\}/g, (m, isJs, k) => (isJs ? js : html)(data[k] ?? ""));
+  const track = "<script>fetch(" + JSON.stringify(counterUrl("hit", slug)) + ").catch(()=>{})<\/script>";
+  const page = TEMPLATE.replace(/\{\{(js:)?(\w+)\}\}/g, (m, isJs, k) => (isJs ? js : html)(data[k] ?? ""));
+  return page.replace(/<\/body>(?![\s\S]*<\/body>)/i, () => track + "</body>");
 }
 
 async function load(){
@@ -136,7 +160,10 @@ function draw(){
     const view = el("a","View","b gray"); view.href = siteUrl(u.slug); view.target = "_blank";
     const edit = el("button","✏️ Edit"); edit.onclick = () => openEditor(u);
     const del = el("button","Delete","red"); del.onclick = () => remove(u).catch(e => say(e.message));
-    info.append(view, edit, del); row.append(img, info); return row;
+    info.append(view, edit, del); row.append(img, info);
+    const hits = el("div","","hits hide"); info.append(hits);
+    row.onclick = e => { if (e.target.closest("a,button")) return; hits.classList.toggle("hide"); if (!hits.classList.contains("hide")) showHits(u, hits); };
+    return row;
   }));
 }
 
@@ -162,7 +189,7 @@ async function save(){
   data.whatsapp = data.whatsapp.replace(/\D/g,"");
   $("save").disabled = true; say("Saving...");
   try {
-    await putFile("users/"+slug+"/index.html", render(data));
+    await putFile("users/"+slug+"/index.html", render(data, slug));
     await putFile("users/"+slug+"/data.json", JSON.stringify(data, null, 2));
     await load(); say("✅ Saved. The site may take 1-2 minutes to update.");
   } finally { $("save").disabled = false; }
@@ -187,6 +214,10 @@ async function connect(){
 }
 $("connect").onclick = () => connect().catch(e => say(e.message));
 $("add").onclick = () => openEditor(null);
+$("menuBtn").onclick = e => { e.stopPropagation(); $("side").classList.toggle("open"); };
+document.addEventListener("click", e => { if (!e.target.closest("#side")) $("side").classList.remove("open"); });
+$("goDash").onclick = () => show("listBox");
+$("goAdd").onclick = () => openEditor(null);
 $("cancel").onclick = () => show("listBox");
 $("save").onclick = () => save().catch(e => say(e.message));
 $("search").oninput = draw;
