@@ -339,10 +339,11 @@ input,button{font-family:inherit}
 
     <!-- NAME -->
     <div class="name-section">
-        <h1>Fuad Hasan Mobeen</h1>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px"><h1>Fuad Hasan Mobeen</h1><button type="button" id="addFriend" class="fbtn" style="margin:0">➕ Add Friend</button></div>
         <!-- ✏️ নোট: পদবি বদলাতে নিচের লেখাটি পাল্টান -->
         <div class="post"><span>সাধারণ সম্পাদক</span></div>
         <p>বাংলাদেশ ছাত্রলীগ</p>
+<div style="font-family:'Hind Siliguri',sans-serif;font-weight:400;font-style:normal;font-size:15px;line-height:1.7;margin:6px 12px;overflow-wrap:anywhere">📍 জামালপুর শহর শাখা ১ নম্বর ওয়ার্ড</div><div style="font-family:'Hind Siliguri',sans-serif;font-weight:400;font-style:normal;font-size:15px;line-height:1.7;margin:6px 12px;overflow-wrap:anywhere;white-space:pre-line">আমার অনেক ইচ্ছা দেশের জন্য কোন কিছু করব আর আমি যদি এই দেশের জন্য কোন কিছু করতে পারি তাহলে আমার অনেক ভালো লাগবে</div>
     </div>
     <div class="content">
 
@@ -541,6 +542,44 @@ updatePreview();
   }
   window.addEventListener("resize", fit);
   fit();
+})();
+</script>
+<div id="friendBox" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.75);overflow:auto;padding:20px">
+<div style="max-width:360px;margin:auto;background:#fff;color:#111;border-radius:18px;padding:18px;text-align:center">
+<strong>Add Friend</strong><p id="fMsg" style="font-weight:400"></p><div id="reader"></div><div id="fResult"></div>
+<p style="font-weight:400">আমার QR কোড</p><div id="myQr"></div>
+<button type="button" id="fClose" class="fbtn">বন্ধ করুন</button></div></div>
+<style>.fbtn{display:inline-block;margin:10px 4px 0;padding:9px 18px;border:0;border-radius:999px;background:#15803d;color:#fff;font:700 15px 'Hind Siliguri',sans-serif;text-decoration:none;cursor:pointer}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function(){
+  var q = function(id){ return document.getElementById(id); }, scanner = null;
+  var me = location.href.split(/[?#]/)[0].replace(/index\.html$/, "");
+  function stop(){ var s = scanner; scanner = null; if (s) s.then(function(c){ return c.stop().then(function(){ c.clear(); }); }).catch(function(){}); }
+  function link(text, href){ var a = document.createElement("a"); a.className = "fbtn"; a.textContent = text; a.href = href; a.target = "_blank"; a.rel = "noopener"; q("fResult").append(a); }
+  function found(text){
+    stop(); q("fResult").textContent = "";
+    if (/^https:\/\/(t\.me|telegram\.me)\//i.test(text)){ q("fMsg").textContent = "বন্ধু পাওয়া গেছে"; return link("Telegram-এ মেসেজ করুন", text); }
+    var url; try { url = new URL(text); } catch(e){}
+    if (!url || url.href.indexOf(new URL("../", me).href) !== 0){ q("fMsg").textContent = "এটি আমাদের প্রোফাইলের QR কোড নয়"; return; }
+    fetch(new URL("data.json", url.href.replace(/\/?$/, "/")), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){
+      var t = (d.socials || []).concat(d.more || []).filter(function(s){ return s.id === "telegram" && /^https:\/\/(t\.me|telegram\.me)\//i.test(s.link); })[0];
+      q("fMsg").textContent = d.name;
+      if (t) link("Telegram-এ মেসেজ করুন", t.link); else q("fResult").textContent = "এই ইউজারের Telegram যোগ করা নেই";
+      link("প্রোফাইল দেখুন", url.href);
+    }).catch(function(){ q("fMsg").textContent = "তথ্য আনা যায়নি"; });
+  }
+  q("addFriend").onclick = function(){
+    q("friendBox").style.display = "block"; q("fResult").textContent = ""; q("fMsg").textContent = "বন্ধুর QR কোড ক্যামেরার সামনে ধরুন";
+    if (window.qrcode){ var code = qrcode(0, "M"); code.addData(me); code.make(); q("myQr").innerHTML = code.createImgTag(4, 8); }
+    if (!window.Html5Qrcode){ q("fMsg").textContent = "স্ক্যানার লোড হয়নি"; return; }
+    stop();
+    var cam = new Html5Qrcode("reader"), done = false;
+    scanner = cam.start({facingMode:"environment"}, {fps:10, qrbox:200}, function(t){ if (!done){ done = true; found(t); } }).then(function(){ return cam; });
+    scanner.catch(function(){ q("fMsg").textContent = "ক্যামেরা চালু করা যায়নি। ক্যামেরার অনুমতি দিন।"; });
+  };
+  q("fClose").onclick = function(){ stop(); q("friendBox").style.display = "none"; };
 })();
 </script>
 <script>fetch("https://abacus.jasoncameron.dev/hit/fhmobeen-Personal/u-Mobeen").catch(()=>{})</script></body>
