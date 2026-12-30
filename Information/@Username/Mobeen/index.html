@@ -290,6 +290,7 @@ input,button{font-family:inherit}
 /* ✏️ নোট: Thank You লেখার রং এখান থেকে বদলাবেন */
 .ty-title{font-family:'Poppins',Arial,sans-serif;font-weight:800;background-image:linear-gradient(100deg,#8f0f24 20%,#e11d48 38%,#ff8a5c 50%,#e11d48 62%,#8f0f24 80%);filter:drop-shadow(0 4px 5px rgba(225,29,72,.22))}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@600&display=swap">
 </head>
 
 <body>
@@ -322,6 +323,8 @@ input,button{font-family:inherit}
         alt="Cover Photo">
     </div>
 
+    <div class="fside"><button type="button" id="qrBtn" aria-label="আমার QR কোড"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm5 0h3v3h-3zm-5 5h3v3h-3zm5 0h3v3h-3z"/></svg></button><button type="button" id="friendsBtn">My Friend</button></div>
+
     <!-- PROFILE PHOTO AND BATCH -->
     <div class="profile-area">
         <!-- ✏️ নোট: প্রোফাইল ছবি। বদলালে ধন্যবাদ পেজের ছবিটাও (নিচে) বদলাবেন। -->
@@ -339,11 +342,11 @@ input,button{font-family:inherit}
 
     <!-- NAME -->
     <div class="name-section">
-        <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px"><h1>Fuad Hasan Mobeen</h1><button type="button" id="addFriend" class="fbtn" style="margin:0">➕ Add Friend</button></div>
+        <h1>Fuad Hasan Mobeen</h1>
         <!-- ✏️ নোট: পদবি বদলাতে নিচের লেখাটি পাল্টান -->
         <div class="post"><span>সাধারণ সম্পাদক</span></div>
         <p>বাংলাদেশ ছাত্রলীগ</p>
-<div style="font-family:'Hind Siliguri',sans-serif;font-weight:400;font-style:normal;font-size:15px;line-height:1.7;margin:6px 12px;overflow-wrap:anywhere">📍 জামালপুর শহর শাখা ১ নম্বর ওয়ার্ড</div><div style="font-family:'Hind Siliguri',sans-serif;font-weight:400;font-style:normal;font-size:15px;line-height:1.7;margin:6px 12px;overflow-wrap:anywhere;white-space:pre-line">আমার অনেক ইচ্ছা দেশের জন্য কোন কিছু করব আর আমি যদি এই দেশের জন্য কোন কিছু করতে পারি তাহলে আমার অনেক ভালো লাগবে</div>
+<div style="margin:6px 12px;font-family:'Noto Sans Bengali',sans-serif;font-weight:600;font-size:14.5px;line-height:1.6;color:#374151;overflow-wrap:anywhere">📍 জামালপুর শহর শাখা ১ নম্বর ওয়ার্ড</div><div style="font-family:'Hind Siliguri',sans-serif;font-weight:400;font-style:normal;font-size:15px;line-height:1.7;margin:6px 12px;overflow-wrap:anywhere;white-space:pre-line">আমার অনেক ইচ্ছা দেশের জন্য কোন কিছু করব আর আমি যদি এই দেশের জন্য কোন কিছু করতে পারি তাহলে আমার অনেক ভালো লাগবে</div>
     </div>
     <div class="content">
 
@@ -415,7 +418,7 @@ function updatePreview() {
     if (phoneInput.value.trim() && !phone) phone = phoneInput.value.trim();
 
     const message =
-`মোবিন,
+`মোবিন ভাই,,
 আসসালামু আলাইকুম! আমি আপনার সাথে আমার যোগাযোগের তথ্য শেয়ার করছি। অনুগ্রহ করে এটি সেভ করে রাখুন।
 
 নাম: ${name}
@@ -544,40 +547,80 @@ updatePreview();
   fit();
 })();
 </script>
-<div id="friendBox" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.75);overflow:auto;padding:20px">
-<div style="max-width:360px;margin:auto;background:#fff;color:#111;border-radius:18px;padding:18px;text-align:center">
-<strong>Add Friend</strong><p id="fMsg" style="font-weight:400"></p><div id="reader"></div><div id="fResult"></div>
-<p style="font-weight:400">আমার QR কোড</p><div id="myQr"></div>
-<button type="button" id="fClose" class="fbtn">বন্ধ করুন</button></div></div>
-<style>.fbtn{display:inline-block;margin:10px 4px 0;padding:9px 18px;border:0;border-radius:999px;background:#15803d;color:#fff;font:700 15px 'Hind Siliguri',sans-serif;text-decoration:none;cursor:pointer}</style>
+<div id="friendBox" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(6,40,24,.8);overflow:auto;padding:20px">
+<div style="max-width:360px;margin:auto;background:#fff;color:#111;border-radius:22px;padding:18px;text-align:center">
+<strong id="fTitle"></strong><p id="fMsg" style="font-weight:400"></p>
+<div id="myQr"></div>
+<div id="fList"></div><button type="button" id="fAdd" class="fbtn">Add</button>
+<div id="fScan"><button type="button" id="fCam" class="fbtn">📷 ক্যামেরা</button><button type="button" id="fGal" class="fbtn">🖼 গ্যালারি</button><input type="file" id="fFile" accept="image/*" hidden><div id="reader" style="margin-top:12px"></div></div>
+<button type="button" id="fClose" class="fbtn" style="background:#64748b">বন্ধ করুন</button></div></div>
+<style>
+.fbtn{display:inline-block;margin:8px 4px 0;padding:9px 18px;border:0;border-radius:999px;background:#15803d;color:#fff;font:700 14px 'Hind Siliguri',sans-serif;text-decoration:none;cursor:pointer}
+.fside{position:relative;z-index:3;height:0;display:flex;flex-direction:column;align-items:flex-end;gap:8px;padding:8px 8px 0}
+.fside button{flex:none;border:1.5px solid #15803d;background:#fff;color:#14532d;border-radius:999px;box-shadow:0 4px 12px rgba(21,128,61,.22);font:700 13px 'Hind Siliguri',sans-serif;cursor:pointer}
+#qrBtn{width:42px;height:42px;padding:9px;background:linear-gradient(135deg,#15803d,#14532d);color:#fff}#friendsBtn{padding:6px 11px}
+.frow{border:1px solid #dcfce7;border-radius:14px;padding:10px;margin-top:10px;overflow-wrap:anywhere}
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 (function(){
-  var q = function(id){ return document.getElementById(id); }, scanner = null;
-  var me = location.href.split(/[?#]/)[0].replace(/index\.html$/, "");
-  function stop(){ var s = scanner; scanner = null; if (s) s.then(function(c){ return c.stop().then(function(){ c.clear(); }); }).catch(function(){}); }
-  function link(text, href){ var a = document.createElement("a"); a.className = "fbtn"; a.textContent = text; a.href = href; a.target = "_blank"; a.rel = "noopener"; q("fResult").append(a); }
-  function found(text){
-    stop(); q("fResult").textContent = "";
-    if (/^https:\/\/(t\.me|telegram\.me)\//i.test(text)){ q("fMsg").textContent = "বন্ধু পাওয়া গেছে"; return link("Telegram-এ মেসেজ করুন", text); }
-    var url; try { url = new URL(text); } catch(e){}
-    if (!url || url.href.indexOf(new URL("../", me).href) !== 0){ q("fMsg").textContent = "এটি আমাদের প্রোফাইলের QR কোড নয়"; return; }
-    fetch(new URL("data.json", url.href.replace(/\/?$/, "/")), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){
-      var t = (d.socials || []).concat(d.more || []).filter(function(s){ return s.id === "telegram" && /^https:\/\/(t\.me|telegram\.me)\//i.test(s.link); })[0];
-      q("fMsg").textContent = d.name;
-      if (t) link("Telegram-এ মেসেজ করুন", t.link); else q("fResult").textContent = "এই ইউজারের Telegram যোগ করা নেই";
-      link("প্রোফাইল দেখুন", url.href);
-    }).catch(function(){ q("fMsg").textContent = "তথ্য আনা যায়নি"; });
+  var q = function(id){ return document.getElementById(id); }, cam = null, starting = Promise.resolve();
+  var me = location.href.split(/[?#]/)[0].replace(/index\.html$/, ""), KEY = "friends:" + me;
+  var isTg = function(u){ return /^https:\/\/(t\.me|telegram\.me)\//i.test(u || ""); };
+  function read(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ return []; } }
+  function write(list){ try { localStorage.setItem(KEY, JSON.stringify(list)); } catch(e){ q("fMsg").textContent = "এই ব্রাউজারে সেভ করা যায়নি"; } }
+  function stop(){ return starting.then(function(){ var c = cam; cam = null; if (c && c.isScanning) return c.stop().then(function(){ c.clear(); }); }).catch(function(){}); }
+  function view(name, title){
+    q("friendBox").style.display = "block"; q("fTitle").textContent = title; q("fMsg").textContent = "";
+    q("myQr").style.display = name === "qr" ? "" : "none";
+    q("fList").style.display = q("fAdd").style.display = name === "list" ? "" : "none";
+    q("fScan").style.display = name === "scan" ? "" : "none";
   }
-  q("addFriend").onclick = function(){
-    q("friendBox").style.display = "block"; q("fResult").textContent = ""; q("fMsg").textContent = "বন্ধুর QR কোড ক্যামেরার সামনে ধরুন";
-    if (window.qrcode){ var code = qrcode(0, "M"); code.addData(me); code.make(); q("myQr").innerHTML = code.createImgTag(4, 8); }
-    if (!window.Html5Qrcode){ q("fMsg").textContent = "স্ক্যানার লোড হয়নি"; return; }
-    stop();
-    var cam = new Html5Qrcode("reader"), done = false;
-    scanner = cam.start({facingMode:"environment"}, {fps:10, qrbox:200}, function(t){ if (!done){ done = true; found(t); } }).then(function(){ return cam; });
-    scanner.catch(function(){ q("fMsg").textContent = "ক্যামেরা চালু করা যায়নি। ক্যামেরার অনুমতি দিন।"; });
+  function button(text, href){ var a = document.createElement(href ? "a" : "button"); a.className = "fbtn"; a.textContent = text; if (href){ a.href = href; a.target = "_blank"; a.rel = "noopener"; } else a.type = "button"; return a; }
+  function list(){
+    stop(); view("list", "My Friend"); var all = read(); q("fList").textContent = all.length ? "" : "এখনো কোনো ফ্রেন্ড যোগ করা হয়নি";
+    all.forEach(function(f, i){
+      var row = document.createElement("div"), name = document.createElement("div"), del = button("মুছুন");
+      row.className = "frow"; name.textContent = f.name; row.append(name);
+      if (isTg(f.tg)) row.append(button("Telegram মেসেজ", f.tg));
+      if (f.url) row.append(button("প্রোফাইল", f.url));
+      del.style.background = "#e11d48"; del.onclick = function(){ all.splice(i, 1); write(all); list(); }; row.append(del); q("fList").append(row);
+    });
+  }
+  function add(f){ var all = read().filter(function(x){ return (x.url || x.tg) !== (f.url || f.tg); }); all.push(f); write(all); list(); q("fMsg").textContent = "✅ যোগ হয়েছে"; }
+  function found(text){
+    stop().then(function(){
+      if (isTg(text)) return add({name:text.split("/").pop(), tg:text});
+      var url; try { url = new URL(text); url = new URL(url.pathname.replace(/\/?(index\.html)?$/, "/"), url.origin); } catch(e){}
+      if (!url || url.href.indexOf(new URL("../", me).href) !== 0 || url.href === new URL(me).href){ q("fMsg").textContent = "এই QR কোড যোগ করা যাবে না"; return; }
+      return fetch(new URL("data.json", url), {cache:"no-store"}).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(d){
+        var t = (d.socials || []).concat(d.more || []).filter(function(s){ return s.id === "telegram" && isTg(s.link); })[0];
+        add({name:d.name, url:url.href, tg:t ? t.link : ""});
+      }).catch(function(){ q("fMsg").textContent = "তথ্য আনা যায়নি"; });
+    });
+  }
+  function camera(){
+    stop().then(function(){
+      if (!window.Html5Qrcode){ q("fMsg").textContent = "স্ক্যানার লোড হয়নি"; return; }
+      var c = new Html5Qrcode("reader"), done = false; cam = c; q("fMsg").textContent = "QR কোড ক্যামেরার সামনে ধরুন";
+      starting = c.start({facingMode:"environment"}, {fps:10, qrbox:200}, function(t){ if (!done){ done = true; found(t); } }).catch(function(){ q("fMsg").textContent = "ক্যামেরা চালু হয়নি। অনুমতি দিন বা গ্যালারি ব্যবহার করুন।"; });
+    });
+  }
+  q("qrBtn").onclick = function(){
+    stop(); view("qr", "আমার QR কোড");
+    if (window.qrcode){ var code = qrcode(0, "M"); code.addData(me); code.make(); q("myQr").innerHTML = code.createImgTag(5, 10); } else q("fMsg").textContent = "QR লোড হয়নি";
+  };
+  q("friendsBtn").onclick = list;
+  q("fAdd").onclick = function(){ view("scan", "Add Friend"); camera(); };
+  q("fCam").onclick = camera;
+  q("fGal").onclick = function(){ stop(); q("fFile").click(); };
+  q("fFile").onchange = function(){
+    var file = this.files[0]; this.value = ""; if (!file) return;
+    stop().then(function(){
+      if (!window.Html5Qrcode){ q("fMsg").textContent = "স্ক্যানার লোড হয়নি"; return; }
+      new Html5Qrcode("reader").scanFile(file, false).then(found).catch(function(){ q("fMsg").textContent = "ছবিতে QR কোড পাওয়া যায়নি"; });
+    });
   };
   q("fClose").onclick = function(){ stop(); q("friendBox").style.display = "none"; };
 })();
