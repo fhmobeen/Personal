@@ -125,7 +125,7 @@ async function putFile(path, text){
   const old = await getFile(path);
   await api("/contents/" + enc(path), "PUT", {message:"Update " + path, content:b64(text), branch:cfg.branch, sha: old ? old.sha : undefined});
 }
-const siteUrl = slug => "https://" + cfg.owner + ".github.io/" + (cfg.repo.toLowerCase() === cfg.owner.toLowerCase()+".github.io" ? "" : cfg.repo + "/") + "Information/@" + encodeURIComponent(slug) + "/";
+const siteUrl = slug => "https://" + cfg.owner + ".github.io/" + (cfg.repo.toLowerCase() === cfg.owner.toLowerCase()+".github.io" ? "" : cfg.repo + "/") + "Information/@Username/" + encodeURIComponent(slug) + "/";
 
 function render(data, slug){
   const html = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -143,10 +143,10 @@ function render(data, slug){
 async function load(){
   say("Loading...");
   if (!await api("")) throw new Error("Repository not found");
-  const dirs = (await getFile("Information")) || [];
-  users = await Promise.all(dirs.filter(d => d.type === "dir" && d.name.startsWith("@")).map(async d => {
-    const f = await getFile("Information/" + d.name + "/data.json");
-    return f ? {slug:d.name.slice(1), data:JSON.parse(unb64(f.content))} : null;
+  const dirs = (await getFile("Information/@Username")) || [];
+  users = await Promise.all(dirs.filter(d => d.type === "dir").map(async d => {
+    const f = await getFile("Information/@Username/" + d.name + "/data.json");
+    return f ? {slug:d.name, data:JSON.parse(unb64(f.content))} : null;
   }));
   users = users.filter(Boolean);
   say(""); draw(); show("listBox");
@@ -232,8 +232,8 @@ async function save(){
   data.whatsapp = data.whatsapp.replace(/\D/g,"");
   $("save").disabled = true; say("Saving...");
   try {
-    await putFile("Information/@"+slug+"/index.html", render(data, slug));
-    await putFile("Information/@"+slug+"/data.json", JSON.stringify(data, null, 2));
+    await putFile("Information/@Username/"+slug+"/index.html", render(data, slug));
+    await putFile("Information/@Username/"+slug+"/data.json", JSON.stringify(data, null, 2));
     await load(); say("✅ সেভ হয়েছে। সাইটে দেখাতে ১-২ মিনিট লাগতে পারে।");
   } finally { $("save").disabled = false; }
 }
@@ -241,7 +241,7 @@ async function save(){
 async function remove(u){
   if (!confirm(u.data.name + " - delete this user?")) return;
   for (const f of ["index.html","data.json"]){
-    const p = "Information/@"+u.slug+"/"+f, old = await getFile(p);
+    const p = "Information/@Username/"+u.slug+"/"+f, old = await getFile(p);
     if (old) await api("/contents/"+enc(p), "DELETE", {message:"Delete "+p, sha:old.sha, branch:cfg.branch});
   }
   await load();
