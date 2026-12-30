@@ -34,6 +34,7 @@ textarea{display:block;width:100%;margin:7px 0 4px;padding:12px;border:1.5px sol
 .user .utop{align-items:flex-start;gap:12px}.user .utop>img{width:56px;height:56px;flex:none}.utop>div:not(.qr){flex:1;min-width:0}.user .utop .qr{flex:none;flex-direction:column;margin:0;gap:6px}.utop .qr img{cursor:zoom-in}
 .qrover{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,12,50,.8)}.qrover>div{width:100%;max-width:340px;padding:18px;text-align:center;background:#fff;border-radius:20px}.qrover img{display:block;width:100%;margin:10px 0}
 .mtop{display:flex;gap:12px;align-items:center}.mtop img{width:56px;height:56px;flex:none;border-radius:50%;object-fit:cover;border:2px solid #c7d2fe}.mtop>div{min-width:0;overflow-wrap:anywhere}.mtop strong{margin:0}
+.sbar #updateAll{width:auto;padding:0 14px}#msg{position:sticky;top:0;z-index:10}
 </style>
 
 </head><body>
@@ -45,7 +46,7 @@ textarea{display:block;width:100%;margin:7px 0 4px;padding:12px;border:1.5px sol
 <h2><span id="title">Dashboard</span></h2>
 <div class="hide" id="homeBox"><div class="stat"><div class="total"><i class="fa-solid fa-users"></i> মোট ইউজার<b id="count">0</b></div><button type="button" id="groupsCard"><i class="fa-solid fa-layer-group"></i> মোট গ্রুপ<b id="gcount" style="display:block;font-size:38px">0</b></button><button id="add"><b><i class="fa-solid fa-user-plus"></i></b>ইউজার ক্রিয়েট করুন</button></div>
 <button class="gray" id="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button></div>
-<div class="hide" id="listBox"><input id="search" placeholder="🔍 ইউজার খুঁজুন">
+<div class="hide" id="listBox"><div class="sbar"><input id="search" placeholder="🔍 ইউজার খুঁজুন"><button type="button" id="updateAll"><i class="fa-solid fa-rotate"></i> আপডেট</button></div>
 <div id="list"></div></div>
 
 <div class="hide" id="editor"><div class="sec"><strong id="etitle"></strong>
@@ -388,6 +389,32 @@ $("backBtn").onclick = () => history.back();
 $("groupsCard").onclick = $("goGroups").onclick = () => { say(""); show("groupsBox"); };
 $("goMove").onclick = () => { say(""); show("moveBox"); };
 
+// সব ইউজারের প্রোফাইল পেজ নতুন টেমপ্লেট দিয়ে আবার তৈরি
+async function updateAll(){
+  if (!users.length) return say("কোনো ইউজার নেই");
+  if (!confirm(users.length + " জন ইউজারের প্রোফাইল পেজ আপডেট করবেন?")) return;
+  const btn = $("updateAll"), failed = []; let changed = 0, same = 0;
+  btn.disabled = true;
+  try {
+    for (const [i, u] of users.entries()){
+      say("আপডেট হচ্ছে " + (i + 1) + " / " + users.length + " — পেজ বন্ধ করবেন না");
+      try {
+        const dir = "Information/@Username/" + u.slug + "/";
+        const f = await getFile(dir + "data.json");
+        if (!f) throw new Error("data.json পাওয়া যায়নি");
+        const page = render(JSON.parse(unb64(f.content)), u.slug);
+        const old = await getFile(dir + "index.html");
+        if (old && unb64(old.content) === page){ same++; continue; }
+        await putFile(dir + "index.html", page); changed++;
+      } catch(e){
+        if (/GitHub error (401|403)/.test(e.message)) throw e;
+        failed.push(u.slug);
+      }
+    }
+    say("✅ আপডেট: " + changed + " জন, আগে থেকেই ঠিক: " + same + " জন" + (failed.length ? "। হয়নি: " + failed.join(", ") : ""));
+  } finally { btn.disabled = false; }
+}
+$("updateAll").onclick = () => updateAll().catch(e => say(e.message));
 const goLogin = () => location.replace((cfg && cfg.loginUrl || "connect.html") + "#stay");
 $("logout").onclick = () => { sessionStorage.removeItem("dash"); localStorage.removeItem("dashSaved"); goLogin(); };
 try { cfg = JSON.parse(sessionStorage.getItem("dash") || localStorage.getItem("dashSaved")); } catch(e){}
