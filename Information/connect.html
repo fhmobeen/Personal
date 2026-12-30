@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MEMBER OF STUDENT LEAGUE - Dashboard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',sans-serif;background:#f5f7fa;color:#1d2939}
+header{background:#14532d;color:#fff;padding:14px 18px;font-size:20px;font-weight:700;text-align:center}address{font-size:14px;font-weight:400;font-style:normal;margin-top:4px}h2{margin:0 0 12px;text-align:center}
+main{max-width:900px;margin:auto;padding:14px}
+.box{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+h3{margin:0 0 10px}label{display:block;font-weight:600;font-size:13px;margin-top:10px}
+input,select{width:100%;padding:10px;border:1px solid #d0d5dd;border-radius:10px;font:inherit}
+button,.b{border:0;border-radius:10px;padding:8px 14px;background:#15803d;color:#fff;font:600 14px 'Hind Siliguri',sans-serif;cursor:pointer;text-decoration:none;display:inline-block;margin:8px 6px 0 0}
+.gray{background:#667085}.red{background:#d92d20}.hide{display:none}
+.user{display:flex;gap:12px;align-items:center;border-bottom:1px solid #eee;padding:10px 0}
+.user img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+#msg{position:sticky;top:0;background:#fef7c3;padding:10px;text-align:center}#msg:empty{display:none}
+small{color:#667085}
+.nrow{display:flex;gap:8px;align-items:flex-end;margin-top:8px}.nrow div{flex:1}.nrow button{margin:0;padding:10px 14px}
+.note{background:#f0fdf4;border-left:4px solid #15803d;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.8}
+.combo{position:relative;display:flex;gap:6px}.combo button{margin:0}
+#menu{position:absolute;top:110%;left:0;right:0;z-index:5;background:#fff;border:1px solid #d0d5dd;border-radius:12px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+#menu.hide{display:none}
+#items button{display:block;width:100%;text-align:left;background:#fff;color:#1d2939;margin:0;border-radius:8px}
+#items button:hover{background:#ecfdf3}
+.nrow{align-items:center}
+.nrow small{flex:0 0 112px;font-size:13px;font-weight:600;white-space:nowrap}
+.nrow input{flex:1;min-width:0;padding:7px 9px}
+.nrow button{flex:0 0 38px;height:36px;padding:0;display:flex;align-items:center;justify-content:center}
+.val{flex:1;min-width:0;padding:6px 9px;border:1px solid #d0d5dd;border-radius:10px;background:#f2f4f7;pointer-events:none;user-select:none}
+.gap{flex:0 0 38px}
+/* সাদা-কালো ডিজাইন */
+body{background:#ececec radial-gradient(#c4c4c4 1px,transparent 1px);background-size:18px 18px;color:#0a0a0a}
+header{background:linear-gradient(135deg,#000,#333);letter-spacing:1.5px;padding:22px 16px;border-bottom:5px double #fff}
+address{letter-spacing:0;color:#d4d4d4}
+h2{display:flex;align-items:center;gap:12px;margin:8px 0 18px;font-size:30px;letter-spacing:6px;text-transform:uppercase}
+h2::before,h2::after{content:"";flex:1;height:3px;background:linear-gradient(90deg,transparent,#000)}
+h2::after{transform:scaleX(-1)}
+h2 span{background:#000;color:#fff;padding:4px 10px 4px 16px;border-radius:8px;box-shadow:5px 5px 0 #999}
+.box{border:2px solid #000;box-shadow:6px 6px 0 #000}
+h3{text-align:center}
+input,select{border:1.5px solid #777;background:#fff;color:#000}
+input:focus{outline:3px solid #000;outline-offset:1px}
+button,.b,.gray{background:#000;color:#fff;border:2px solid #000}
+.gray{background:#555;border-color:#555}
+.red{background:#fff;color:#000;border-color:#000}
+.note{background:#f4f4f4;color:#000;border:1.5px dashed #000;border-left:6px solid #000}
+.val{background:#fff;border-color:#999}
+small{color:#444}
+#msg{background:#000;color:#fff}
+#connect{display:block;margin:18px auto 0;padding:12px 48px;font-size:17px;border-radius:30px}
+#menuBtn{position:fixed;left:10px;top:10px;z-index:20;margin:0;background:#fff;color:#000;font-size:20px}
+#side{position:fixed;top:0;bottom:0;left:0;width:230px;z-index:30;background:#000;padding:20px 14px;transform:translateX(-105%);transition:.25s}
+#side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
+#side button{display:block;width:100%;margin:0 0 10px;text-align:left;background:#000;border-color:#fff;color:#fff;padding:12px}
+.stat{display:flex;gap:12px;margin-bottom:12px}.stat>*{flex:1}
+.total{background:#000;color:#fff;border-radius:14px;padding:12px;text-align:center}.total b{display:block;font-size:34px}
+.stat #add{margin:0;border-radius:14px;background:#fff;color:#000;border:2px dashed #000;font-size:16px}
+.user{cursor:pointer}.hits{margin-top:8px;padding:10px;border:2px solid #000;border-radius:10px;font-weight:700}
+</style></head><body>
+<header>MEMBER OF STUDENT LEAGUE<address>1 No. Ward, Jamalpur Sadar-2000, Jamalpur, Bangladesh</address></header><div id="msg"></div>
+<main>
+<h2><span>Dashboard</span></h2>
+<div class="box" id="login"><h3>Connect GitHub</h3>
+<div class="note"><b>📌 Notes</b>
+<!-- ✏️ পরিবর্তন করুন (ইউজারনেম): নিচের লাইনে id="nUser" এর পরের > এবং </span> এর মাঝের লেখা বদলান -->
+<div class="nrow"><small>Username</small><span class="val" id="nUser">fhmobeen</span><button type="button" data-copy="nUser" aria-label="Copy Username"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div>
+<!-- ✏️ পরিবর্তন করুন (রিপোজিটরির নাম): নিচের লাইনে id="nRepo" এর পরের > এবং </span> এর মাঝের লেখা বদলান -->
+<div class="nrow"><small>Repository Name</small><span class="val" id="nRepo">personal</span><button type="button" data-copy="nRepo" aria-label="Copy Repository Name"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div>
+<!-- ✏️ পরিবর্তন করুন (ব্রাঞ্চের নাম): নিচের লাইনে id="nBranch" এর পরের > এবং </span> এর মাঝের লেখা বদলান -->
+<div class="nrow"><small>Branch</small><span class="val" id="nBranch">main</span><button type="button" data-copy="nBranch" aria-label="Copy Branch"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div>
+<!-- ✏️ পরিবর্তন করুন (Access Token বক্সের লেখা): নিচের লাইনে id="nToken" এর পরের > এবং </span> এর মাঝের লেখা বদলান -->
+<div class="nrow"><small>Access Token</small><span class="val" id="nToken">No Have Access Token</span><button type="button" data-copy="nToken" aria-label="Copy Access Token"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div>
+</div>
+<label>GitHub Username</label><input id="owner">
+<label>Repository Name</label><input id="repo">
+<label>Branch</label><input id="branch" value="main">
+<label>Access Token</label><input id="token" type="password" placeholder="Paste your new token">
+<label><input type="checkbox" id="remember" style="width:auto"> Remember on this device (your own device only)</label>
+<button id="connect">Connect</button></div>
+</main>
+<script>
+/* ==========================================================
+   📌 নোট: ড্যাশবোর্ড পেজের লিংক এখানে বসান
+   নিচের লাইনে " " চিহ্নের ভেতরের লেখাটুকু বদলান।
+   একই ফোল্ডারে থাকলে:  "dashboard.html"
+   পুরো লিংক দিলে:  "https://username.github.io/repo/dashboard.html"
+   ========================================================== */
+const DASHBOARD_LINK = "dashboard.html";
+
+const $ = id => document.getElementById(id);
+const say = t => $("msg").textContent = t;
+
+async function connect(){
+  const cfg = {}; ["owner","repo","branch","token"].forEach(k => cfg[k] = $(k).value.trim());
+  const link = DASHBOARD_LINK.trim();
+  if (Object.values(cfg).some(v => !v) || !link) return say("সব ঘর পূরণ করুন");
+  const target = new URL(link, location.href);
+  if (target.origin !== location.origin) return say("ড্যাশবোর্ড পেজটি এই একই সাইটে থাকতে হবে");
+  say("কানেক্ট হচ্ছে...");
+  const base = "https://api.github.com/repos/" + encodeURIComponent(cfg.owner) + "/" + encodeURIComponent(cfg.repo);
+  for (const url of [base, base + "/branches/" + encodeURIComponent(cfg.branch)]){
+    const r = await fetch(url, {cache:"no-store", headers:{Authorization:"Bearer " + cfg.token}});
+    if (r.status === 401) return say("Access Token ভুল বা মেয়াদ শেষ (401)");
+    if (!r.ok) return say("রিপোজিটরি বা ব্রাঞ্চ পাওয়া যায়নি (" + r.status + ")");
+  }
+  const page = await fetch(target, {cache:"no-store"});
+  if (!page.ok) return say("ড্যাশবোর্ড পেজের লিংকটি পাওয়া যায়নি");
+  cfg.loginUrl = location.origin + location.pathname;
+  sessionStorage.setItem("dash", JSON.stringify(cfg));
+  if ($("remember").checked) localStorage.setItem("dashSaved", JSON.stringify(cfg)); else localStorage.removeItem("dashSaved");
+  location.href = target.href;
+}
+$("connect").onclick = () => connect().catch(e => say(e.message));
+document.querySelectorAll("[data-copy]").forEach(btn => btn.onclick = async () => {
+  const box = $(btn.dataset.copy);
+  const text = box.textContent;
+  try { await navigator.clipboard.writeText(text); }
+  catch(e){ const t = document.createElement("textarea"); t.value = text; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+  const icon = btn.innerHTML; btn.textContent = "✓"; setTimeout(() => btn.innerHTML = icon, 1500);
+});
+try {
+  const saved = localStorage.getItem("dashSaved");
+  const s = JSON.parse(saved);
+  if (s){
+    ["owner","repo","branch","token"].forEach(k => $(k).value = s[k] || "");
+    $("remember").checked = true;
+    if (location.hash !== "#stay") $("connect").click();
+  }
+} catch(e){}
+</script>
+</body></html>
