@@ -4,54 +4,42 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fff;color:#17181c;font-family:system-ui,"Hind Siliguri",sans-serif;font-size:15px}
-.hide{display:none!important}header{text-align:center;padding:62px 16px 16px;font-weight:800;letter-spacing:1px;border-bottom:1px solid #eee}
-header>i,header>br{display:none}address{font-style:normal;font-weight:400;font-size:13px;color:#777;letter-spacing:0;margin-top:4px}
-main{max-width:620px;margin:auto;padding:16px}h2{font-size:26px;margin:4px 0 16px}h2 span{border-bottom:4px solid #5b4cf0;padding-bottom:2px}
-input,select{display:block;width:100%;margin:6px 0 10px;padding:11px 12px;border:1px solid #ddd;border-radius:10px;background:#fff;color:#17181c;font:inherit}
-input:focus,select:focus{outline:2px solid #5b4cf0;border-color:transparent}
-button,.b{display:inline-block;margin:4px 6px 4px 0;padding:9px 14px;border:1px solid #5b4cf0;border-radius:10px;background:#5b4cf0;color:#fff;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
-button:disabled{opacity:.5}.gray{background:#fff;color:#17181c;border-color:#ddd}.red{background:#fff;color:#d92d44;border-color:#f3c5cb}
-#menuBtn{position:fixed;top:10px;left:10px;z-index:20;background:#fff;color:#17181c;border-color:#ddd}
-#side{position:fixed;top:0;bottom:0;left:0;z-index:30;width:230px;padding:20px 12px;background:#fff;border-right:1px solid #eee;transform:translateX(-105%);transition:.2s}
-#side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.25)}#side button{display:block;width:100%;text-align:left;background:#fff;color:#17181c;border:0;padding:13px}#side i{width:24px;color:#5b4cf0}
-.stat{display:grid;grid-template-columns:1fr 1fr;gap:12px}.total,.stat button{margin:0;text-align:left;background:#fff;color:#17181c;border:1px solid #eee;border-top:4px solid #5b4cf0;border-radius:14px;padding:14px;font:inherit}
-.total b{display:block;font-size:38px}#groupsCard{border-top-color:#0fae8a}.stat #add{grid-column:1/-1;background:#5b4cf0;color:#fff;border:0;text-align:center;font-weight:700}#add b{margin-right:8px}
-.user{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #eee;cursor:pointer}.user>div{min-width:0;flex:1;overflow-wrap:anywhere}.user>img{width:48px;height:48px;border-radius:50%;object-fit:cover}
-small{color:#777}.hits{margin-top:8px;font-weight:700;color:#5b4cf0}
-.group{border:1px solid #eee;border-radius:14px;padding:8px 12px;margin-top:10px}.ghead{display:flex;gap:8px;align-items:center}.ghead .gray{flex:1;text-align:left;border:0}
-fieldset{border:0;border-top:1px solid #eee;margin:18px 0 0;padding:8px 0;min-width:0}legend{font-weight:800;padding:0 8px 0 0}legend i,label i{color:#5b4cf0}
-.sic{display:inline-flex;flex:none;width:28px;height:28px;border-radius:8px;align-items:center;justify-content:center}.sic img{width:17px;height:17px}
-.smenu{display:grid;grid-template-columns:1fr 1fr;gap:6px}.smenu button{display:flex;align-items:center;gap:8px;margin:0;background:#fff;color:#17181c;border-color:#eee}
-.srow{border:1px solid #eee;border-radius:12px;padding:10px;margin-top:10px}.shead{display:flex;align-items:center;gap:8px}.shead button{margin:0 0 0 auto}
-#msg{text-align:center;padding:8px;background:#f4f3ff}#msg:empty{display:none}
-/* রাজকীয় রঙের ডিজাইন */
-body{background:linear-gradient(165deg,#f6f0ff,#fff1f6 45%,#fff8e8) fixed;color:#241545}
-header{padding:64px 16px 46px;color:#ffe29a;font-size:19px;background:radial-gradient(circle at 85% 10%,#d6246e99,transparent 55%),linear-gradient(135deg,#1b0b45,#4c1d95 60%,#86198f);border:0;border-bottom:4px solid #f5c451;border-radius:0 0 36px 36px}address{color:#eadcff}
-main{margin-top:-28px}h2{background:#fff;border:1px solid #f5c451;border-radius:30px;text-align:center;padding:10px;font-size:21px;box-shadow:0 8px 22px #4c1d9530}h2 span{border:0;color:#4c1d95}
-.total,.stat button{border:0;border-radius:22px;color:#fff;padding:18px;box-shadow:0 10px 22px #4c1d9540;background:linear-gradient(135deg,#4338ca,#7c3aed)}
-.stat #groupsCard{background:linear-gradient(135deg,#047857,#0ea5a4)}.stat #add{background:linear-gradient(90deg,#f5b731,#fbd770,#f5b731);color:#2a1458;border-radius:30px}
-.user{background:#fff;border:1px solid #eee0ff;border-left:6px solid #7c3aed;border-radius:20px;padding:14px;margin-top:14px;box-shadow:0 8px 20px #4c1d951f}.user:nth-child(3n+2){border-left-color:#db2777}.user:nth-child(3n){border-left-color:#0ea5a4}.user>img{border:3px solid #f5c451;width:56px;height:56px}
-input,select{border:1.5px solid #d9c8ff;border-radius:14px}
-button,.b{background:linear-gradient(135deg,#5b21b6,#9333ea);border:0;border-radius:14px;color:#fff}.gray{background:linear-gradient(135deg,#0369a1,#0891b2);color:#fff}.red{background:linear-gradient(135deg,#be123c,#e11d48);color:#fff}
-.box#editor,#moveBox,#groupsBox{background:#ffffffd9;border-radius:24px;padding:16px;box-shadow:0 10px 28px #4c1d9522}
-.group{background:#fff;border:1px solid #f5c451;border-radius:18px}.ghead .gray{background:#f3e8ff;color:#3b0f7a}
-fieldset{background:#fbf8ff;border:1px solid #e4d5ff;border-radius:18px;padding:10px 12px}legend{background:#4c1d95;color:#ffe29a;border-radius:20px;padding:4px 14px}legend i{color:#ffe29a}
-#menuBtn{background:#f5c451;color:#2a1458}#side{background:linear-gradient(180deg,#1b0b45,#6b21a8);border:0}#side button{background:#ffffff17;color:#fff;margin-bottom:8px}#side i{color:#ffd76a}
-.smenu button{background:#fff;color:#241545;border:1px solid #e4d5ff}
+*{box-sizing:border-box}body{margin:0;background:#eef1fb;color:#1c2140;font-family:system-ui,"Hind Siliguri",sans-serif;font-size:15px}.hide{display:none!important}
+header{min-height:62px;padding:10px 58px;text-align:center;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(100deg,#0f766e,#4338ca 60%,#a21caf)}header>i,header>br{display:none}address{font-style:normal;font-weight:400;font-size:11px;opacity:.85;margin-top:2px}
+#menuBtn{position:fixed;top:11px;left:10px;z-index:20;width:40px;height:40px;margin:0;padding:0;background:#fff;color:#4338ca}
+#side{position:fixed;top:0;bottom:0;left:0;z-index:30;width:235px;padding:20px 12px;background:#1e1b4b;transform:translateX(-105%);transition:.2s}#side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+#side button{display:block;width:100%;margin:0 0 10px;text-align:left;background:#ffffff14;color:#fff}#side i{width:26px;color:#5eead4}
+main{max-width:620px;margin:auto;padding:16px}h2{margin:2px 0 18px;font-size:21px;text-align:center;color:#3730a3}
+input,select{display:block;width:100%;margin:7px 0 0;padding:12px;border:1.5px solid #d6daf0;border-radius:12px;background:#fff;color:#1c2140;font:inherit}input:focus,select:focus{outline:2px solid #6366f1;border-color:transparent}
+label{display:block;margin-top:16px;font-weight:600}label i,legend i{color:#6366f1}
+button,.b{display:inline-block;margin:10px 8px 0 0;padding:11px 16px;border:0;border-radius:12px;background:#4f46e5;color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}button:disabled{opacity:.5}.gray{background:#0e7490}.red{background:#e11d48}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:14px}.total,.stat button{margin:0;padding:18px;border-radius:18px;text-align:left;color:#fff;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#4f46e5,#8b5cf6)}.total b,#gcount{display:block;font-size:38px}
+.stat #groupsCard{background:linear-gradient(135deg,#0d9488,#22c55e)}.stat #add{grid-column:1/-1;text-align:center;background:linear-gradient(135deg,#ea580c,#db2777)}#add b{margin-right:8px}#logout{margin-top:24px}
+.user{display:flex;gap:14px;margin-top:18px;padding:16px;background:#fff;border-radius:18px;border-left:6px solid #6366f1;cursor:pointer}.user>div{flex:1;min-width:0;overflow-wrap:anywhere}.user>img{width:52px;height:52px;border-radius:50%;object-fit:cover}small{color:#6b7090}.hits{margin-top:12px;font-weight:700;color:#4f46e5}
+#editor .sec,fieldset,#groupsBox,#moveBox,.group{background:#fff;border:0;border-top:5px solid #6366f1;border-radius:18px;box-shadow:0 5px 16px #3730a314;padding:16px;margin:0 0 22px;min-width:0}
+legend{float:left;width:100%;padding:0 0 10px;font-weight:800;font-size:17px;border-bottom:1px solid #e8eaf8}legend+*{clear:both}
+#fields fieldset:nth-child(5n+2){border-top-color:#0d9488}#fields fieldset:nth-child(5n+3){border-top-color:#db2777}#fields fieldset:nth-child(5n+4){border-top-color:#ea580c}#fields fieldset:nth-child(5n){border-top-color:#0284c7}
+.group{margin:18px 0 0;border-top-color:#0d9488;background:#f8faff}.ghead{display:flex;gap:8px;align-items:center}.ghead .gray{flex:1;text-align:left;margin:0}.ghead .red{margin:0}.group strong{display:block;margin-top:14px}
+.sic{display:inline-flex;flex:none;width:30px;height:30px;border-radius:8px;align-items:center;justify-content:center}.sic img{width:17px;height:17px}
+.smenu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.smenu button{display:flex;gap:8px;align-items:center;margin:0;padding:9px;background:#f3f4fd;color:#1c2140}
+.srow{margin-top:16px;padding:14px;border:1.5px solid #e1e4f7;border-radius:14px}.shead{display:flex;align-items:center;gap:10px}.shead button{margin:0 0 0 auto;padding:8px 12px}
+#msg{text-align:center;padding:9px;background:#fef3c7}#msg:empty{display:none}
 </style>
+
 </head><body>
 <header><i class="fa-solid fa-users fa-2x"></i><br>MEMBER OF STUDENT LEAGUE<address>1 No. Ward, Jamalpur Sadar-2000, Jamalpur, Bangladesh</address></header><div id="msg"></div>
 <button type="button" id="menuBtn" class="hide" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
-<nav id="side"><button type="button" id="goDash"><i class="fa-solid fa-chart-pie"></i> ড্যাশবোর্ড</button><button type="button" id="goAdd"><i class="fa-solid fa-user-plus"></i> অ্যাড ইউজার</button><button type="button" id="goGroups"><i class="fa-solid fa-layer-group"></i> গ্রুপ</button><button type="button" id="goMove"><i class="fa-solid fa-right-left"></i> ইউজার মুভ</button></nav>
+<nav id="side"><button type="button" id="goDash"><i class="fa-solid fa-chart-pie"></i> ড্যাশবোর্ড</button><button type="button" id="goList"><i class="fa-solid fa-users"></i> ইউজার লিস্ট</button><button type="button" id="goAdd"><i class="fa-solid fa-user-plus"></i> অ্যাড ইউজার</button><button type="button" id="goGroups"><i class="fa-solid fa-layer-group"></i> গ্রুপ</button><button type="button" id="goMove"><i class="fa-solid fa-right-left"></i> ইউজার মুভ</button></nav>
 <main>
 <h2><span id="title">Dashboard</span></h2>
-<div class="box hide" id="listBox"><div class="stat"><div class="total"><i class="fa-solid fa-users"></i> মোট ইউজার<b id="count">0</b></div><button type="button" id="groupsCard"><i class="fa-solid fa-layer-group"></i> মোট গ্রুপ<b id="gcount" style="display:block;font-size:38px">0</b></button><button id="add"><b><i class="fa-solid fa-user-plus"></i></b>ইউজার ক্রিয়েট করুন</button></div>
-<input id="search" placeholder="🔍 ইউজার খুঁজুন"><button class="gray" id="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+<div class="hide" id="homeBox"><div class="stat"><div class="total"><i class="fa-solid fa-users"></i> মোট ইউজার<b id="count">0</b></div><button type="button" id="groupsCard"><i class="fa-solid fa-layer-group"></i> মোট গ্রুপ<b id="gcount" style="display:block;font-size:38px">0</b></button><button id="add"><b><i class="fa-solid fa-user-plus"></i></b>ইউজার ক্রিয়েট করুন</button></div>
+<button class="gray" id="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button></div>
+<div class="hide" id="listBox"><input id="search" placeholder="🔍 ইউজার খুঁজুন">
 <div id="list"></div></div>
 
-<div class="box hide" id="editor"><h3 id="etitle"></h3>
+<div class="hide" id="editor"><div class="sec"><strong id="etitle"></strong>
 <label><i class="fa-solid fa-at"></i> Username</label><input id="slug" placeholder="যেমন: Nasir">
+</div>
 <div id="fields"></div>
 <button id="save"><i class="fa-solid fa-cloud-arrow-up"></i> Save to GitHub</button><button class="gray" id="cancel"><i class="fa-solid fa-xmark"></i> Cancel</button></div>
 <div class="hide" id="groupsBox"><input id="gname" placeholder="নতুন গ্রুপের নাম"><button id="gadd"><i class="fa-solid fa-folder-plus"></i> গ্রুপ ক্রিয়েট</button><div id="glist"></div></div>
@@ -65,7 +53,7 @@ const $ = id => document.getElementById(id);
 let cfg = null, users = [], editing = null;
 
 const say = t => $("msg").textContent = t;
-const show = id => { ["listBox","editor","groupsBox","moveBox"].forEach(x => $(x).classList.toggle("hide", x !== id)); $("menuBtn").classList.remove("hide"); $("title").textContent = id === "listBox" ? "Dashboard" : id === "groupsBox" ? "Groups" : id === "moveBox" ? "Move User" : editing ? "Edit User" : "Add New User"; $("side").classList.remove("open"); };
+const show = id => { ["homeBox","listBox","editor","groupsBox","moveBox"].forEach(x => $(x).classList.toggle("hide", x !== id)); $("menuBtn").classList.remove("hide"); $("title").textContent = id === "homeBox" ? "Dashboard" : id === "listBox" ? "User List" : id === "groupsBox" ? "Groups" : id === "moveBox" ? "Move User" : editing ? "Edit User" : "Add New User"; $("side").classList.remove("open"); };
 
 // প্রোফাইল ক্লিক গোনা (Abacus ফ্রি সার্ভিস)
 const counterUrl = (type, slug) => "https://abacus.jasoncameron.dev/" + type + "/" + (cfg.owner + "-" + cfg.repo).replace(/[^\w.-]/g,"").slice(0,64) + "/" + (/^[\w.-]{1,60}$/.test(slug) ? "u-" + slug : "h-" + [...slug].reduce((h,c) => Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0, 2166136261));
@@ -121,7 +109,7 @@ async function load(){
   }));
   users = users.filter(Boolean);
   groups = (await readGroups()).data;
-  say(""); draw(); show("listBox");
+  say(""); draw(); show("homeBox");
 }
 
 function el(tag, text, cls){ const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
@@ -150,6 +138,7 @@ const FIELD_ICONS = {name:"user",post:"id-badge",org:"building",htitle:"heading"
 const GROUP_ICONS = {"User Details":"address-card","Header":"heading","Images":"images","socials":"share-nodes","more":"circle-info","Message Preview":"message","Call & WhatsApp":"phone-volume"};
 const SOCIALS = [["facebook","Facebook","#0866FF"],["messenger","Messenger","#0084FF"],["instagram","Instagram","#E4405F"],["threads","Threads","#000000"],["x","X","#000000"],["telegram","Telegram","#26A5E4"],["whatsapp","WhatsApp","#25D366"],["youtube","YouTube","#FF0033"],["tiktok","TikTok","#000000"],["linkedin","LinkedIn","#0A66C2"],["snapchat","Snapchat","#e0b000"],["pinterest","Pinterest","#BD081C"],["reddit","Reddit","#FF4500"],["discord","Discord","#5865F2"],["twitch","Twitch","#9146FF"],["github","GitHub","#181717"],["signal","Signal","#3A76F0"],["viber","Viber","#7360F2"],["wechat","WeChat","#07C160"]];
 const GROUPS = [["User Details",["name","post","org"]],["Header",["htitle","hsub"]],["Images",["logoL","logoR","badge","cover","profile"]],["socials","Social Media"],["more","More About Me"],["Message Preview",["greet"]],["Call & WhatsApp",["phone","whatsapp"]]];
+const BASE = {facebook:"https://www.facebook.com/",messenger:"https://m.me/",instagram:"https://www.instagram.com/",threads:"https://www.threads.com/@",x:"https://x.com/",telegram:"https://t.me/",whatsapp:"https://wa.me/",youtube:"https://www.youtube.com/@",tiktok:"https://www.tiktok.com/@",linkedin:"https://www.linkedin.com/in/",snapchat:"https://www.snapchat.com/add/",pinterest:"https://www.pinterest.com/",reddit:"https://www.reddit.com/user/",discord:"https://discord.gg/",twitch:"https://www.twitch.tv/",github:"https://github.com/",signal:"https://signal.me/#p/",viber:"",wechat:""};
 const info = id => SOCIALS.find(s => s[0] === id);
 function icon(id){
   const i = el("img"); i.alt = "";
@@ -163,6 +152,14 @@ function socialRow(list, item){
   const row = el("div","","srow"), head = el("div","","shead"), x = deco(el("button","","red"), "trash-can"); x.type = "button"; x.onclick = () => row.remove();
   head.append(badge(item.id), el("strong", info(item.id)[1]), x);
   const u = el("input"), l = el("input"); u.placeholder = "Username"; l.placeholder = "Link (https://...)"; u.value = item.user || ""; l.value = item.link || "";
+  const base = BASE[item.id], make = () => { const v = u.value.trim().replace(/^@/,""); return base && base + v; };
+  if (!item.link) l.value = make();
+  let auto = l.value === make() ? l.value : null;
+  u.oninput = () => {
+    if (/^https?:\/\//i.test(u.value.trim())){ l.value = u.value.trim(); u.value = ""; auto = null; return; }
+    if (base && (l.value === "" || l.value === auto)) auto = l.value = make();
+  };
+  l.onchange = () => { const v = l.value.trim().replace(/^@/,""); if (base && v && !/[.\/:]/.test(v)) auto = l.value = base + v; };
   row.dataset.id = item.id; row.append(head, u, l); list.append(row);
 }
 function socialBox(key, box){
@@ -190,6 +187,8 @@ function openEditor(u){
     else b.forEach(k => { const l = el("label", LABELS[k]), i = el("input"); i.id = "f_" + k; i.value = data[k] ?? ""; deco(l, FIELD_ICONS[k]); l.append(i); box.append(l); });
     return box;
   }));
+  const gbox = el("fieldset"), sel = el("select"); sel.id = "ugroup"; sel.append(...groupOptions()); sel.value = u ? groupOf(u.slug) : "";
+  gbox.append(deco(el("legend","Group (শুধু ড্যাশবোর্ডের জন্য)"), "layer-group"), sel); $("fields").append(gbox);
   show("editor"); scrollTo(0,0);
 }
 
@@ -203,7 +202,7 @@ async function save(){
   if (bad) return say(LABELS[bad] + " ঠিক নেই (লিংক https:// দিয়ে শুরু হবে)");
   for (const key of ["socials","more"]){
     data[key] = readSocials(key);
-    const wrong = data[key].find(s => !/^https:\/\//.test(s.link));
+    const wrong = data[key].find(s => !/^https:\/\//.test(s.link) || s.link === BASE[s.id]);
     if (wrong) return say(info(wrong.id)[1] + " এর লিংক https:// দিয়ে দিন");
   }
   data.whatsapp = data.whatsapp.replace(/\D/g,"");
@@ -211,6 +210,8 @@ async function save(){
   try {
     await putFile("Information/@Username/"+slug+"/index.html", render(data, slug));
     await putFile("Information/@Username/"+slug+"/data.json", JSON.stringify(data, null, 2));
+    const g = $("ugroup").value;
+    if (g !== groupOf(slug)) await saveGroups(d => { if (g) d.members[slug] = g; else delete d.members[slug]; }, "");
     await load(); say("✅ সেভ হয়েছে। সাইটে দেখাতে ১-২ মিনিট লাগতে পারে।");
   } finally { $("save").disabled = false; }
 }
@@ -222,15 +223,16 @@ async function remove(u){
     if (old) await api("/contents/"+enc(p), "DELETE", {message:"Delete "+p, sha:old.sha, branch:cfg.branch});
   }
   if (groups.members[u.slug]) await saveGroups(d => delete d.members[u.slug], "");
-  await load();
+  await load(); show("listBox");
 }
 
 $("add").onclick = () => openEditor(null);
 $("menuBtn").onclick = e => { e.stopPropagation(); $("side").classList.toggle("open"); };
 document.addEventListener("click", e => { if (!e.target.closest("#side")) $("side").classList.remove("open"); });
-$("goDash").onclick = () => show("listBox");
+$("goDash").onclick = () => show("homeBox");
+$("goList").onclick = document.querySelector(".total").onclick = () => { say(""); show("listBox"); };
 $("goAdd").onclick = () => openEditor(null);
-$("cancel").onclick = () => show("listBox");
+$("cancel").onclick = () => show("homeBox");
 $("save").onclick = () => save().catch(e => say(e.message));
 $("search").oninput = draw;
 // গ্রুপ: সব তথ্য Information/@Username/groups.json ফাইলে থাকে
